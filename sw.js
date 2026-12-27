@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamma-v4';
+const CACHE_NAME = 'lamma-v5';
 
 const FILES_TO_CACHE = [
   './',
@@ -19,20 +19,20 @@ self.addEventListener('install', event => {
   );
 });
 
-// حذف النسخ القديمة وتفعيل الجديدة
+// تفعيل النسخة الجديدة وحذف كاش LAMMA القديم
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith('lamma-') && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-// جلب النسخة الأحدث من الإنترنت أولًا
+// جلب أحدث نسخة من الإنترنت أولًا
 self.addEventListener('fetch', event => {
   const request = event.request;
 
@@ -40,7 +40,75 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
 
-  // تجاهل المواقع الخارجية
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(request, { cache: 'no-store' })
+      .then(response => {
+        if (response.ok && response.type === 'basic') {
+          const copy = response.clone();
+
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(request, copy));
+        }
+
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+
+        if (cached) return cached;
+
+        if (request.mode === 'navigate') {
+          const home = await caches.match('./index.html');
+          if (home) return home;
+        }
+
+        return Response.error();
+      })
+  );
+});const CACHE_NAME = 'lamma-v5';
+
+const FILES_TO_CACHE = [
+  './',
+  './index.html',
+  './game.html',
+  './witness.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+// تثبيت النسخة الجديدة
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(FILES_TO_CACHE))
+      .then(() => self.skipWaiting())
+  );
+});
+
+// تفعيل النسخة الجديدة وحذف كاش LAMMA القديم
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys
+          .filter(key => key.startsWith('lamma-') && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+// جلب أحدث نسخة من الإنترنت أولًا
+self.addEventListener('fetch', event => {
+  const request = event.request;
+
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
