@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamma-v4';
+const CACHE_NAME = 'lamma-v5';
 
 const FILES_TO_CACHE = [
   './',
@@ -19,20 +19,20 @@ self.addEventListener('install', event => {
   );
 });
 
-// حذف النسخ القديمة وتفعيل الجديدة
+// تفعيل النسخة الجديدة وحذف كاش LAMMA القديم
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith('lamma-') && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-// جلب النسخة الأحدث من الإنترنت أولًا
+// جلب أحدث نسخة من الإنترنت أولًا
 self.addEventListener('fetch', event => {
   const request = event.request;
 
@@ -40,7 +40,6 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
 
-  // تجاهل المواقع الخارجية
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
