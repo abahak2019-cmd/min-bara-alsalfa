@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#121318"><meta name="description" content="LAMMA — لَمّة تَجمعنا، ولُعبة تَمتعنا"><link rel="manifest" href="./manifest.webmanifest"><title>LAMMA | لَمّة تَجمعنا، ولُعبة تَمتعنا</title>
+<style>
+:root{--bg:#121318;--card:#1d1f29;--txt:#f2f2f5;--muted:#8d8fa0;--accent:#6c5ce7;--line:#30313d;--soft:#252333;--glow:rgba(108,92,231,.22);color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 12% 12%,var(--glow),transparent 34%),radial-gradient(ellipse at 88% 72%,rgba(108,92,231,.09),transparent 30%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;padding:20px 16px 32px;transition:background .25s,color .25s}body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:270px;height:270px;border-radius:50%;filter:blur(75px);opacity:.28;background:#6c5ce7;animation:floatGlow 18s ease-in-out infinite alternate}body:before{top:12%;left:-170px}body:after{right:-180px;bottom:8%;animation-delay:-8s;opacity:.18}@keyframes floatGlow{from{transform:translate3d(0,-16px,0) scale(.9)}to{transform:translate3d(45px,35px,0) scale(1.15)}}*{scrollbar-color:var(--accent) transparent}main{width:100%;max-width:1000px;margin:auto;position:relative}header{text-align:center;padding:22px 0 30px;position:relative}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 16px}.intro h2{font-size:19px;margin:0}.intro p{font-size:12px;color:var(--muted);margin:5px 0 0}.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{position:relative;overflow:hidden;min-height:205px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 12%,var(--card)),var(--card) 68%);border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:18px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 24px #0002;transition:transform .2s,border-color .2s,background .2s}.game:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}.game.primary{background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--accent) 38%,transparent) 0,transparent 46%),var(--card)}.game-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.game-icon{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--accent) 15%,transparent);display:grid;place-items:center;font-size:25px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}.status{font-size:10px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);padding:6px 9px;border-radius:99px;white-space:nowrap}.game h3{font-size:17px;margin:14px 0 6px}.game p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.game-actions{display:flex;align-items:center;gap:8px;margin-top:15px}.play{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:white;background:var(--accent);border:0;border-radius:10px;padding:11px 9px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer;transition:transform .15s,filter .15s}.play:hover{filter:brightness(1.12);transform:translateY(-1px)}.info-btn{width:38px;height:38px;flex:0 0 38px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);border-radius:11px;font-size:19px;font-weight:bold;cursor:pointer}.coming{background:var(--card);border:1px dashed var(--line);box-shadow:none;min-height:190px}.coming .game-icon{background:var(--soft);color:var(--muted)}.coming .status{background:var(--soft);border-color:var(--line);color:var(--muted)}.back-btn{flex:1;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:10px;padding:11px;font:inherit;cursor:pointer}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px;opacity:.75}.overlay{position:fixed;inset:0;z-index:20;background:rgba(5,5,12,.68);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}.overlay.open{display:flex}.dialog{width:min(100%,480px);max-height:min(82vh,700px);overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 70px #0005;animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.dialog-head h2{font-size:19px;margin:0}.close-btn{width:34px;height:34px;border:0;border-radius:10px;background:var(--soft);color:var(--txt);font-size:20px;cursor:pointer}.dialog p,.dialog li{font-size:13px;line-height:1.9;color:var(--muted)}.dialog h3{font-size:14px;margin:16px 0 5px}.dialog ul{padding-right:20px;margin:6px 0}.warning{border:1px solid color-mix(in srgb,#d69b38 45%,var(--line));background:color-mix(in srgb,#d69b38 9%,var(--card));border-radius:12px;padding:12px;margin:8px 0 16px}.warning p{margin:0}.dialog-actions{display:flex;gap:9px}.dialog-actions button{flex:1}@media(max-width:650px){body{padding:14px 12px 26px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game{min-height:170px;padding:12px;border-radius:15px}.game h3{font-size:14px;margin:9px 0 4px}.game p{font-size:10px;line-height:1.5}.game-icon{width:38px;height:38px;font-size:21px}.status{font-size:9px;padding:5px 7px}.game-actions{margin-top:10px;gap:7px}.play{font-size:12px;padding:9px 6px}.info-btn{width:33px;height:33px;flex-basis:33px;font-size:17px}.tagline{font-size:13px}}@media(max-width:360px){.game{padding:10px}.game h3{font-size:13px}.game p{font-size:10px}.game-actions{gap:6px}}@media(min-width:651px) and (max-width:850px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}:root.no-motion body:before,:root.no-motion body:after{animation:none}
+
+/* LAMMA home redesign — cosmic purple cards */
+:root{--bg:#100d20;--card:#211d38;--txt:#f7f3ff;--muted:#b8b1ca;--line:rgba(190,169,255,.22);--accent:#8057ff;--soft:#302849;--glow:rgba(132,82,255,.28);color-scheme:dark}
+body{padding:0 16px 34px;background:radial-gradient(ellipse at 50% 10%,rgba(106,61,190,.3),transparent 38%),radial-gradient(ellipse at 5% 55%,rgba(84,51,153,.15),transparent 32%),#100d20}
+body:before,body:after{width:340px;height:340px;filter:blur(90px);opacity:.23;background:#783cff}
+main{max-width:920px}
+
+.tagline{margin:0 0 0;color:#c8bbdf;font-size:15px;text-shadow:0 2px 12px #160c2b}
+
+.intro{justify-content:flex-start;text-align:right;margin:0 0 18px;padding:0 4px}
+.intro h2{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.3px}
+.intro p{font-size:13px;color:#aaa1c0;margin-top:8px}
+.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game{min-height:clamp(220px,37vw,325px);padding:clamp(14px,2.4vw,22px);border-radius:25px;border:1px solid rgba(198,177,255,.25);background:linear-gradient(145deg,rgba(48,41,75,.83),rgba(31,28,52,.9) 65%);box-shadow:0 12px 34px rgba(4,2,15,.32),inset 0 1px 0 rgba(255,255,255,.055);backdrop-filter:blur(12px);justify-content:space-between}
+.game:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 92% 8%,rgba(143,95,255,.16),transparent 36%)}
+.game.primary{background:linear-gradient(145deg,rgba(52,43,83,.88),rgba(31,28,52,.94) 68%)}
+.game-top{align-items:flex-start}
+.game-icon{width:clamp(48px,7vw,66px);height:clamp(48px,7vw,66px);border:0;background:transparent;border-radius:16px;display:grid;place-items:center;font-size:clamp(34px,5.2vw,48px);filter:drop-shadow(0 5px 10px rgba(133,88,255,.28))}
+.status{font-size:11px;color:#f1eaff;background:rgba(119,76,255,.28);border:1px solid rgba(176,144,255,.48);padding:8px 12px;border-radius:99px}
+.game h3{font-size:clamp(16px,2.2vw,20px);margin:18px 0 8px;font-weight:800}
+.game p{font-size:clamp(11px,1.5vw,14px);color:#bdb5d0;line-height:1.85}
+.game-actions{margin-top:18px;gap:10px;position:relative;z-index:1}
+.play{min-height:48px;border-radius:17px;padding:12px 10px;font-size:14px;background:linear-gradient(135deg,#8b5cff,#6835e9);box-shadow:0 7px 20px rgba(105,57,235,.28);border:1px solid rgba(220,205,255,.2)}
+.info-btn{width:48px;height:48px;flex-basis:48px;border-radius:15px;border:1px solid rgba(194,175,255,.28);background:rgba(126,107,171,.16);color:#d7c9ff;font-size:22px}
+.coming{background:linear-gradient(145deg,rgba(41,38,61,.8),rgba(29,27,47,.94));border-style:solid;opacity:.88}
+.coming .game-icon{background:transparent;color:inherit}
+.coming .status{background:rgba(135,126,159,.12);border-color:rgba(190,181,212,.18);color:#a69db8}
+.coming .play{background:rgba(126,116,151,.22);border:1px solid rgba(190,181,212,.2);box-shadow:none;color:#aaa2ba}
+.game:last-child{grid-column:1/-1;min-height:clamp(205px,29vw,260px)}
+footer{color:#817995;margin-top:25px}
+.dialog{background:#211d38;border-color:rgba(198,177,255,.24)}
+@media(max-width:650px){body{padding:0 12px 28px}header.hero-banner{margin-bottom:17px}.tagline{font-size:13px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game{min-height:clamp(220px,47vw,290px);padding:13px;border-radius:21px}.game h3{font-size:15px;margin:13px 0 7px}.game p{font-size:11px;line-height:1.7}.game-icon{width:46px;height:46px;font-size:34px}.status{font-size:9px;padding:7px 9px}.game-actions{gap:7px;margin-top:15px}.play{font-size:12px;min-height:43px;padding:10px 6px;border-radius:14px}.info-btn{width:40px;height:40px;flex-basis:40px;border-radius:13px;font-size:19px}.game:last-child{min-height:205px}.intro{margin-bottom:14px}}
+@media(max-width:360px){.game{padding:10px;min-height:210px}.game h3{font-size:13px}.game p{font-size:10px}.info-btn{width:36px;height:36px;flex-basis:36px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+
+
+
+/* LAMMA seamless cosmic header: logo remains still, only game objects drift */
+body{padding:0 16px 34px;background:radial-gradient(ellipse 78% 520px at 50% 245px,rgba(115,55,190,.32),transparent 76%),radial-gradient(ellipse 100% 700px at 0% 430px,rgba(72,38,135,.23),transparent 72%),radial-gradient(ellipse 85% 620px at 100% 780px,rgba(87,48,151,.18),transparent 75%),linear-gradient(180deg,#130d29 0%,#100d20 55%,#100d20 100%);background-attachment:scroll}
+body:before,body:after{width:390px;height:390px;filter:blur(105px);opacity:.22;background:#783cff}
+main{max-width:920px}
+header.hero-banner{position:relative;isolation:isolate;width:calc(100% + 32px);max-width:none;min-height:clamp(350px,47vw,470px);margin:0 -16px 10px;padding:0;display:grid;place-items:center;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+.hero-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 14% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 81% 18%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 25% 76%,#d8b9ffb0 0 1px,transparent 2px),radial-gradient(circle at 91% 66%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 6% 56%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 68% 83%,#fff8 0 1px,transparent 2px)}
+.hero-scene:before{content:"";position:absolute;width:clamp(270px,64vw,520px);height:clamp(230px,46vw,390px);left:50%;top:43%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(213,167,255,.28);background:radial-gradient(ellipse,rgba(181,112,255,.22),rgba(115,61,192,.08) 50%,transparent 72%);box-shadow:0 0 55px rgba(158,91,255,.2),inset 0 0 42px rgba(181,112,255,.12)}
+.hero-scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 25%,rgba(16,13,32,.02) 65%,#100d20 100%)}
+.hero-content{width:100%;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:42px 18px 22px}
+.brand-logo{display:block;width:clamp(205px,39vw,330px);height:auto;object-fit:contain;filter:drop-shadow(0 9px 18px rgba(10,3,30,.55)) drop-shadow(0 0 18px rgba(164,91,255,.28));position:relative;z-index:3}
+.tagline{margin:7px 0 0;color:#d8c9ed;font-size:clamp(14px,2.3vw,18px);font-weight:500;letter-spacing:.15px;text-shadow:0 2px 14px #170c2d}
+.hero-copy{margin-top:clamp(32px,5vw,48px)}.hero-copy h1{margin:0;color:#fff;font-size:clamp(24px,4vw,32px);font-weight:900;text-shadow:0 3px 18px rgba(0,0,0,.32)}.hero-copy p{margin:12px 0 0;color:#bdb2d1;font-size:clamp(13px,2vw,16px)}
+.orbit{position:absolute;left:50%;top:43%;width:clamp(290px,66vw,490px);height:clamp(220px,44vw,350px);border:1px solid rgba(196,142,255,.12);border-radius:50%;transform:translate(-50%,-50%) rotate(-17deg)}.orbit-two{width:clamp(250px,57vw,420px);height:clamp(250px,48vw,375px);transform:translate(-50%,-50%) rotate(35deg);border-color:rgba(255,207,157,.08)}
+.spark,.float-piece{position:absolute;display:block;text-shadow:0 0 13px currentColor;animation:drift 22s ease-in-out infinite alternate}.spark{color:#ffe3a5;font-size:clamp(15px,3vw,24px)}.spark-a{top:18%;left:18%;animation-delay:-8s}.spark-b{top:25%;right:17%;color:#d7b5ff;animation-delay:-13s}.spark-c{bottom:32%;left:12%;font-size:20px;animation-delay:-5s}.spark-d{bottom:35%;right:13%;color:#ffe6b7;animation-delay:-17s}
+.float-piece{font-size:clamp(20px,3.5vw,31px);opacity:.82}.piece-cards{top:22%;right:27%;color:#f8d7e7;transform:rotate(15deg);animation-delay:-11s}.piece-dice{bottom:31%;left:24%;color:#e3d8ff;animation-delay:-4s}.piece-diamond{top:54%;right:17%;color:#f48bad;transform:rotate(20deg);animation-delay:-15s}.piece-confetti{top:42%;left:16%;color:#7edcff;transform:rotate(-35deg);font-size:24px;animation-delay:-7s}.piece-star{top:15%;left:50%;color:#ffd66f;font-size:24px;animation-delay:-18s}
+.ray{position:absolute;top:38%;left:50%;width:80%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,205,151,.24),transparent);transform:translate(-50%,-50%) rotate(19deg);filter:blur(2px)}.ray-two{transform:translate(-50%,-50%) rotate(-24deg);opacity:.4;background:linear-gradient(90deg,transparent,rgba(190,136,255,.25),transparent)}
+@keyframes drift{0%{translate:0 -5px;rotate:-4deg}50%{translate:5px 8px;rotate:3deg}100%{translate:-4px 13px;rotate:7deg}}
+@media(max-width:650px){body{padding:0 12px 28px}header.hero-banner{width:calc(100% + 24px);min-height:clamp(340px,99vw,410px);margin:0 -12px 8px}.hero-content{padding:35px 12px 20px}.brand-logo{width:clamp(210px,61vw,280px)}.tagline{font-size:14px;margin-top:5px}.hero-copy{margin-top:34px}.hero-copy h1{font-size:25px}.hero-copy p{font-size:13px;margin-top:9px}}
+@media(max-width:360px){header.hero-banner{min-height:350px}.brand-logo{width:220px}}
+@media(prefers-reduced-motion:reduce){.spark,.float-piece{animation:none!important}}
+
+/* دمج الهيرو مع خلفية الصفحة */
+header.hero-banner,.hero-scene{overflow:visible}
+.hero-scene:after{display:none}
+/* عنوان اختيار اللعبة على اليمين */
+.hero-copy{align-self:stretch;direction:rtl;text-align:right;padding-inline:4px}
+</style></head><body><main><header class="hero-banner" aria-label="LAMMA">
+  <div class="hero-scene" aria-hidden="true">
+    <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+    <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span><span class="spark spark-d">✧</span>
+    <span class="float-piece piece-cards">♥ ♠</span><span class="float-piece piece-dice">⚄</span><span class="float-piece piece-diamond">◆</span>
+    <span class="float-piece piece-confetti">▰</span><span class="float-piece piece-star">✦</span>
+    <span class="ray ray-one"></span><span class="ray ray-two"></span>
+  </div>
+  <div class="hero-content">
+    <img class="brand-logo" src="./lamma-logo.png" alt="لَمّة">
+    <p class="tagline">لَمّة تَجمعنا، ولُعبة تَمتعنا</p>
+    <div class="hero-copy"><h1>اختر لعبتكم</h1><p>جمّعوا أصحابكم وابدأوا اللعب</p></div>
+  </div>
+</header>
+<section aria-label="الألعاب"><div class="games">
+<article class="game primary"><div><div class="game-top"><div class="game-icon">🕵️</div><span class="status">متاحة الآن</span></div><h3>مين برا السالفة؟</h3><p>واحد منكم ما يعرف الكلمة… هل تقدرون تكشفونه؟</p></div><div class="game-actions"><a class="play" href="./game.html">العب الآن <span aria-hidden="true">←</span></a><button class="info-btn" type="button" aria-label="معلومات اللعبة" onclick="openInfo('impostor')">i</button></div></article>
+<article class="game primary"><div><div class="game-top"><div class="game-icon">🔎</div><span class="status">متاحة الآن</span></div><h3>الشاهد الأخير</h3><p>قضية غامضة… من الفاعل؟</p></div><div class="game-actions"><button class="play" type="button" onclick="openWarning()">العب الآن ←</button><button class="info-btn" type="button" aria-label="معلومات اللعبة" onclick="openInfo('witness')">i</button></div></article>
+<article class="game coming"><div><div class="game-top"><div class="game-icon">🕵️‍♂️</div><span class="status">قريبًا</span></div><h3>مافيا</h3><p>خداع وتحالفات… هل ستنجحون في كشف أفراد المافيا؟</p></div><div class="game-actions"><button class="play" type="button" style="cursor:not-allowed;opacity:.55" disabled>قريبًا</button></div></article>
+<article class="game primary"><div><div class="game-top"><div class="game-icon">🙋</div><span class="status">متاحة الآن</span></div><h3>من أنا؟</h3><p>لكل لاعب صورة سرية… اسألوا بالتناوب واكتشفوا هويتكم!</p></div><div class="game-actions"><a class="play" href="./who-am-i.html">العب الآن <span aria-hidden="true">←</span></a></div></article>
+</div></section><footer>© 2026 LAMMA — All Rights Reserved.</footer></main>
+<div class="overlay" id="infoOverlay" onclick="overlayClose(event,'infoOverlay')"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close-btn" onclick="closeDialog('infoOverlay')" aria-label="إغلاق">×</button></div><div id="dialogContent"></div></section></div>
+<script>
+const infoData={
+ impostor:{title:'🕵️ مين برا السالفة؟',html:`<p>واحد منكم لا يعرف الكلمة السرية، والباقون يعرفونها. حاولوا اكتشافه!</p><h3>كيف تلعبون؟</h3><ul><li>اكتبوا أسماء اللاعبين واختاروا التصنيفات.</li><li>مرّروا الهاتف، وكل واحد يشوف دوره بسرية.</li><li>اسألوا بعضكم أسئلة عن الكلمة، من غير ما تقولوها.</li><li>صوّتوا: من اللاعب الذي لا يعرف الكلمة؟</li></ul><h3>النقاط</h3><ul><li>نقطة لكل لاعب يصوّت صح.</li><li>نقطتان للاعب المخفي إذا لم تكتشفوه.</li><li>نقطة إضافية إذا عرف الكلمة.</li></ul>`},
+ witness:{title:'🔎 الشاهد الأخير',html:`<p>هناك قضية، وشخص واحد هو الفاعل. هل ستعرفون من هو؟</p><h3>كيف تلعبون؟</h3><ul><li>اكتبوا أسماء 4 لاعبين.</li><li>كل لاعب يأخذ شخصية وقصة سرية.</li><li>المحقق يقرأ القضية والأدلة، ثم يسأل اللاعبين.</li><li>المحقق يختار من يظن أنه الفاعل.</li><li>اكشفوا الحقيقة وشاهدوا من فاز بالنقاط.</li></ul><p>مرّروا الهاتف بينكم، ولا يقرأ أحد بطاقة غير بطاقته.</p>`}
+};
+function openInfo(key){const item=infoData[key];document.getElementById('dialogTitle').textContent=item.title;document.getElementById('dialogContent').innerHTML=item.html;document.getElementById('infoOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function openWarning(){location.href='./witness.html'}
+function closeDialog(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}
+function overlayClose(e,id){if(e.target.id===id)closeDialog(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['infoOverlay'].forEach(closeDialog)});
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    const hadController = !!navigator.serviceWorker.controller;
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
+
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', {
+        updateViaCache: 'none'
+      });
+      registration.update().catch(error => {
+        console.warn('LAMMA update check failed:', error);
+      });
+    } catch (error) {
+      console.error('Service Worker registration failed:', error);
+    }
+  });
+}
+</script><script src="./feedback.js"></script></body></html>

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'lamma-v6';
+const CACHE_NAME = 'lamma-v7';
 
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './game.html',
   './witness.html',
+  './who-am-i.html',
+  './feedback.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
