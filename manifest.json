@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "language": "ar",
+  "categories": {
+    "animals": [
+      {
+        "image": "animals/01_lion.jpg",
+        "name": "أسد"
+      },
+      {
+        "image": "animals/02_tiger.jpg",
+        "name": "نمر"
+      },
+      {
+        "image": "animals/03_elephant.jpg",
+        "name": "فيل"
+      },
+      {
+        "image": "animals/04_giraffe.jpg",
+        "name": "زرافة"
+      },
+      {
+        "image": "animals/05_zebra.jpg",
+        "name": "حمار وحشي"
+      },
+      {
+        "image": "animals/06_camel.jpg",
+        "name": "جمل"
+      },
+      {
+        "image": "animals/07_horse.jpg",
+        "name": "حصان"
+      },
+      {
+        "image": "animals/08_cow.jpg",
+        "name": "بقرة"
+      },
+      {
+        "image": "animals/09_sheep.jpg",
+        "name": "خروف"
+      },
+      {
+        "image": "animals/10_goat.jpg",
+        "name": "ماعز"
+      },
+      {
+        "image": "animals/11_dog.jpg",
+        "name": "كلب"
+      },
+      {
+        "image": "animals/12_cat.jpg",
+        "name": "قط"
+      },
+      {
+        "image": "animals/13_rabbit.jpg",
+        "name": "أرنب"
+      },
+      {
+        "image": "animals/14_wolf.jpg",
+        "name": "ذئب"
+      },
+      {
+        "image": "animals/15_fox.jpg",
+        "name": "ثعلب"
+      },
+      {
+        "image": "animals/16_bear.jpg",
+        "name": "دب"
+      },
+      {
+        "image": "animals/17_giant_panda.jpg",
+        "name": "باندا"
+      },
+      {
+        "image": "animals/18_monkey.jpg",
+        "name": "قرد"
+      },
+      {
+        "image": "animals/19_gorilla.jpg",
+        "name": "غوريلا"
+      },
+      {
+        "image": "animals/20_kangaroo.jpg",
+        "name": "كنغر"
+      },
+      {
+        "image": "animals/21_deer.jpg",
+        "name": "غزال"
+      },
+      {
+        "image": "animals/22_rhinoceros.jpg",
+        "name": "وحيد القرن"
+      },
+      {
+        "image": "animals/23_hippopotamus.jpg",
+        "name": "فرس النهر"
+      },
+      {
+        "image": "animals/24_crocodile.jpg",
+        "name": "تمساح"
+      },
+      {
+        "image": "animals/25_dolphin.jpg",
+        "name": "دلفين"
+      },
+      {
+        "image": "animals/26_shark.jpg",
+        "name": "قرش"
+      },
+      {
+        "image": "animals/27_eagle.jpg",
+        "name": "نسر"
+      },
+      {
+        "image": "animals/29_penguin.jpg",
+        "name": "بطريق"
+      },
+      {
+        "image": "animals/30_peacock.jpg",
+        "name": "طاووس"
+      }
+    ],
+    "countries": [
+      {
+        "image": "countries/algeria.svg",
+        "name": "الجزائر"
+      },
+      {
+        "image": "countries/argentina.svg",
+        "name": "الأرجنتين"
+      },
+      {
+        "image": "countries/australia.svg",
+        "name": "أستراليا"
+      },
+      {
+        "image": "countries/brazil.svg",
+        "name": "البرازيل"
+      },
+      {
+        "image": "countries/canada.svg",
+        "name": "كندا"
+      },
+      {
+        "image": "countries/china.svg",
+        "name": "الصين"
+      },
+      {
+        "image": "countries/egypt.svg",
+        "name": "مصر"
+      },
+      {
+        "image": "countries/france.svg",
+        "name": "فرنسا"
+      },
+      {
+        "image": "countries/germany.svg",
+        "name": "ألمانيا"
+      },
+      {
+        "image": "countries/india.svg",
+        "name": "الهند"
+      },
+      {
+        "image": "countries/iraq.svg",
+        "name": "العراق"
+      },
+      {
+        "image": "countries/italy.svg",
+        "name": "إيطاليا"
+      },
+      {
+        "image": "countries/japan.svg",
+        "name": "اليابان"
+      },
+      {
+        "image": "countries/morocco.svg",
+        "name": "المغرب"
+      },
+      {
+        "image": "countries/netherlands.svg",
+        "name": "هولندا"
+      },
+      {
+        "image": "countries/palestine.svg",
+        "name": "فلسطين"
+      },
+      {
+        "image": "countries/portugal.svg",
+        "name": "البرتغال"
+      },
+      {
+        "image": "countries/qatar.svg",
+        "name": "قطر"
+      },
+      {
+        "image": "countries/russia.svg",
+        "name": "روسيا"
+      },
+      {
+        "image": "countries/saudi_arabia.svg",
+        "name": "السعودية"
+      },
+      {
+        "image": "countries/south_korea.svg",
+        "name": "كوريا الجنوبية"
+      },
+      {
+        "image": "countries/spain.svg",
+        "name": "إسبانيا"
+      },
+      {
+        "image": "countries/sweden.svg",
+        "name": "السويد"
+      },
+      {
+        "image": "countries/switzerland.svg",
+        "name": "سويسرا"
+      },
+      {
+        "image": "countries/thailand.svg",
+        "name": "تايلاند"
+      },
+      {
+        "image": "countries/tunisia.svg",
+        "name": "تونس"
+      },
+      {
+        "image": "countries/turkey.svg",
+        "name": "تركيا"
+      },
+      {
+        "image": "countries/united_arab_emirates.svg",
+        "name": "الإمارات"
+      },
+      {
+        "image": "countries/united_kingdom.svg",
+        "name": "المملكة المتحدة"
+      },
+      {
+        "image": "countries/united_states.svg",
+        "name": "الولايات المتحدة"
+      }
+    ],
+    "food": [
+      {
+        "image": "food/borak.jpg",
+        "name": "بوراك"
+      },
+      {
+        "image": "food/burger.jpg",
+        "name": "برغر"
+      },
+      {
+        "image": "food/chicken_tagine.jpg",
+        "name": "طاجين دجاج"
+      },
+      {
+        "image": "food/chocolate_brownie.jpg",
+        "name": "براوني بالشوكولاتة"
+      },
+      {
+        "image": "food/chocolate_cake.jpg",
+        "name": "كعكة الشوكولاتة"
+      },
+      {
+        "image": "food/chocolate_crepe_rolls.jpg",
+        "name": "رولات كريب بالشوكولاتة"
+      },
+      {
+        "image": "food/couscous.jpg",
+        "name": "كسكسي"
+      },
+      {
+        "image": "food/roasted_chicken_algerian.jpg",
+        "name": "دجاج محمر"
+      },
+      {
+        "image": "food/french_fries.jpg",
+        "name": "بطاطا مقلية"
+      },
+      {
+        "image": "food/grilled_fish.jpg",
+        "name": "سمك مشوي"
+      },
+      {
+        "image": "food/kbsa.jpg",
+        "name": "كبسة"
+      },
+      {
+        "image": "food/kibda.jpg",
+        "name": "كبدة"
+      },
+      {
+        "image": "food/macaroni_cheese.jpg",
+        "name": "معكرونة بالجبن"
+      },
+      {
+        "image": "food/mchawi.jpg",
+        "name": "مشاوي"
+      },
+      {
+        "image": "food/mhajb.jpg",
+        "name": "محاجب"
+      },
+      {
+        "image": "food/noodles.jpg",
+        "name": "نودلز"
+      },
+      {
+        "image": "food/oysters.jpg",
+        "name": "محار"
+      },
+      {
+        "image": "food/pizza.jpg",
+        "name": "بيتزا"
+      },
+      {
+        "image": "food/popcorn.jpg",
+        "name": "فشار"
+      },
+      {
+        "image": "food/roasted_chicken.jpg",
+        "name": "دجاج مشوي"
+      },
+      {
+        "image": "food/salad.jpg",
+        "name": "سلطة"
+      },
+      {
+        "image": "food/serdin.jpg",
+        "name": "سردين"
+      },
+      {
+        "image": "food/shawrma.jpg",
+        "name": "شاورما"
+      },
+      {
+        "image": "food/shrimp.jpg",
+        "name": "روبيان"
+      },
+      {
+        "image": "food/steak.jpg",
+        "name": "ستيك"
+      },
+      {
+        "image": "food/strawberry_crepe.jpg",
+        "name": "كريب بالفراولة"
+      }
+    ],
+    "footballers": [
+      {
+        "image": "footballers/achraf_hakimi.jpg",
+        "name": "أشرف حكيمي"
+      },
+      {
+        "image": "footballers/benzima.jpg",
+        "name": "كريم بنزيما"
+      },
+      {
+        "image": "footballers/cristiano_ronaldo.jpg",
+        "name": "كريستيانو رونالدو"
+      },
+      {
+        "image": "footballers/dembele.jpg",
+        "name": "عثمان ديمبيلي"
+      },
+      {
+        "image": "footballers/diego_maradona.jpg",
+        "name": "دييغو مارادونا"
+      },
+      {
+        "image": "footballers/erling_haaland.jpg",
+        "name": "إيرلينغ هالاند"
+      },
+      {
+        "image": "footballers/harry_kane.jpg",
+        "name": "هاري كين"
+      },
+      {
+        "image": "footballers/ibrahim_maza.jpg",
+        "name": "إبراهيم مازة"
+      },
+      {
+        "image": "footballers/ibrahim_diaz.jpg",
+        "name": "إبراهيم دياز"
+      },
+      {
+        "image": "footballers/islam_slimani.jpg",
+        "name": "إسلام سليماني"
+      },
+      {
+        "image": "footballers/jude_bellingham.jpg",
+        "name": "جود بيلينغهام"
+      },
+      {
+        "image": "footballers/kaka.jpg",
+        "name": "كاكا"
+      },
+      {
+        "image": "footballers/kevin_de_bruyne.jpg",
+        "name": "كيفن دي بروين"
+      },
+      {
+        "image": "footballers/kilyan_mbape.jpg",
+        "name": "كيليان مبابي"
+      },
+      {
+        "image": "footballers/lamin_yamal.jpg",
+        "name": "لامين يامال"
+      },
+      {
+        "image": "footballers/lionel_messi.jpg",
+        "name": "ليونيل ميسي"
+      },
+      {
+        "image": "footballers/mbolhi.jpg",
+        "name": "رايس مبولحي"
+      },
+      {
+        "image": "footballers/mohamed_salah.jpg",
+        "name": "محمد صلاح"
+      },
+      {
+        "image": "footballers/mohammed_chennaoui.jpg",
+        "name": "محمد الشناوي"
+      },
+      {
+        "image": "footballers/neymar.jpg",
+        "name": "نيمار"
+      },
+      {
+        "image": "footballers/pele.jpg",
+        "name": "بيليه"
+      },
+      {
+        "image": "footballers/pique.jpg",
+        "name": "جيرارد بيكيه"
+      },
+      {
+        "image": "footballers/ramos.jpg",
+        "name": "سيرخيو راموس"
+      },
+      {
+        "image": "footballers/roberto_carlos.jpg",
+        "name": "روبرتو كارلوس"
+      },
+      {
+        "image": "footballers/ronaldinho.jpg",
+        "name": "رونالدينيو"
+      },
+      {
+        "image": "footballers/ronaldo_nazario.jpg",
+        "name": "رونالدو نازاريو"
+      },
+      {
+        "image": "footballers/ryad_mahrez.jpg",
+        "name": "رياض محرز"
+      },
+      {
+        "image": "footballers/salem_al_dossari.jpg",
+        "name": "سالم الدوسري"
+      },
+      {
+        "image": "footballers/sibari.jpg",
+        "name": "سيباري"
+      },
+      {
+        "image": "footballers/thierry_henry.jpg",
+        "name": "تييري هنري"
+      },
+      {
+        "image": "footballers/vinicius_junior.jpg",
+        "name": "فينيسيوس جونيور"
+      },
+      {
+        "image": "footballers/virgil_van_dijk.jpg",
+        "name": "فيرجيل فان دايك"
+      },
+      {
+        "image": "footballers/zidan.jpg",
+        "name": "زين الدين زيدان"
+      },
+      {
+        "image": "footballers/zlatan_ibrahimovic.jpg",
+        "name": "زلاتان إبراهيموفيتش"
+      }
+    ],
+    "youtubers": [
+      {
+        "image": "youtubers/abo_flah.jpg",
+        "name": "أبو فلة"
+      },
+      {
+        "image": "youtubers/ahmad_abo_rob.jpg",
+        "name": "أحمد أبو الرب"
+      },
+      {
+        "image": "youtubers/anasala_family.jpg",
+        "name": "عائلة أنس وأصالة"
+      },
+      {
+        "image": "youtubers/barry_tube.jpg",
+        "name": "باري تيوب"
+      },
+      {
+        "image": "youtubers/bndarita_x.jpg",
+        "name": "بندريتا X"
+      },
+      {
+        "image": "youtubers/dhomi_999.jpg",
+        "name": "ضومي 999"
+      },
+      {
+        "image": "youtubers/dream.jpg",
+        "name": "دريم"
+      },
+      {
+        "image": "youtubers/ghaith.jpg",
+        "name": "غيث"
+      },
+      {
+        "image": "youtubers/ishowspeed.jpg",
+        "name": "آي شو سبيد"
+      },
+      {
+        "image": "youtubers/kai_cenat.jpg",
+        "name": "كاي سينات"
+      },
+      {
+        "image": "youtubers/khabi_lam.jpg",
+        "name": "خابي لام"
+      },
+      {
+        "image": "youtubers/mrbeast.jpg",
+        "name": "مستر بيست"
+      },
+      {
+        "image": "youtubers/mujrm_games.jpg",
+        "name": "مجرم قيمز"
+      },
+      {
+        "image": "youtubers/noor_stars.jpg",
+        "name": "نور ستارز"
+      },
+      {
+        "image": "youtubers/pewdi_pie.jpg",
+        "name": "بيوديباي"
+      },
+      {
+        "image": "youtubers/said.jpg",
+        "name": "سعيد"
+      },
+      {
+        "image": "youtubers/saleh_opellz.jpg",
+        "name": "صالح أوبلز"
+      },
+      {
+        "image": "youtubers/shfa.jpg",
+        "name": "شفا"
+      },
+      {
+        "image": "youtubers/shongxbong.jpg",
+        "name": "شونغ بونغ"
+      },
+      {
+        "image": "youtubers/topz.jpg",
+        "name": "توبز"
+      },
+      {
+        "image": "youtubers/xqc.jpg",
+        "name": "إكس كيو سي"
+      },
+      {
+        "image": "youtubers/zach_king.jpg",
+        "name": "زاك كينغ"
+      },
+      {
+        "image": "youtubers/review_01.jpg",
+        "name": "غير محدد - يحتاج مراجعة"
+      }
+    ]
+  }
+}

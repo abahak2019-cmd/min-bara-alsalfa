@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121318">
+<title>من أنا؟ | LAMMA</title>
+<style>
+:root{--bg:#121318;--card:#1d1f29;--card2:#252333;--txt:#f4f2ff;--muted:#a5a2b8;--line:#383647;--accent:#7868ee;--accent2:#a99cff;--good:#37c98a;--gold:#f1c75b;--red:#f07887}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#7868ee26,transparent 35%),radial-gradient(ellipse at 90% 85%,#7868ee18,transparent 32%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;padding:16px 13px 32px}
+button,input,select{font:inherit}button{cursor:pointer} .wrap{width:min(100%,620px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}.brand{font-weight:900;font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}.back{border:1px solid var(--line);background:#ffffff08;color:var(--txt);border-radius:12px;padding:9px 12px;text-decoration:none;font-size:12px}
+.panel{background:linear-gradient(150deg,#27243b,#1b1c25 62%);border:1px solid #ffffff14;border-radius:23px;padding:20px;box-shadow:0 18px 55px #0003}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:20px;margin:0 0 8px}p{color:var(--muted);font-size:13px;line-height:1.8;margin:5px 0 16px}
+.field{margin:17px 0}.field label,.label{display:block;font-size:13px;font-weight:bold;margin-bottom:9px}
+input,select{width:100%;background:#11121a;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px;outline:none}input:focus,select:focus{border-color:var(--accent)}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:bold;background:var(--accent);color:white;transition:.15s}.btn:active{transform:scale(.98)}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--txt)}.btn.good{background:#16885d}.btn.full{width:100%;margin-top:10px}.btn.small{padding:10px 13px;font-size:12px}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.player-chip{background:#ffffff0b;border:1px solid var(--line);border-radius:99px;padding:8px 10px;font-size:12px;display:flex;gap:8px;align-items:center}.player-chip button{border:0;background:none;color:#ff9ba7;font-size:16px;padding:0}
+.note{background:#7868ee18;border:1px solid #7868ee45;border-radius:13px;padding:11px;color:#d9d3ff;font-size:12px;line-height:1.8;margin:14px 0}
+.hidden{display:none!important}.step{font-size:11px;color:var(--accent2);font-weight:bold;margin-bottom:9px}.center{text-align:center}.big-emoji{font-size:42px;margin:5px 0 12px}.counter{font-size:12px;color:var(--muted);margin-bottom:14px}
+.reveal-card{background:#101119;border:1px solid #ffffff18;border-radius:18px;padding:13px;margin:16px 0}.reveal-card img{display:block;width:100%;height:min(48vh,360px);object-fit:contain;border-radius:12px;background:#0b0c12}.word{font-size:22px;font-weight:900;margin:12px 0 3px}
+.memory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}.memory-btn{background:#ffffff09;border:1px solid var(--line);color:var(--txt);border-radius:13px;padding:13px 8px;font-size:12px}.memory-btn:active{border-color:var(--accent)}
+.turnbox{background:#11121a;border:1px solid var(--line);border-radius:17px;padding:18px;text-align:center;margin:17px 0}.turn-name{font-size:24px;font-weight:900}.turn-num{font-size:11px;color:var(--muted);margin-bottom:7px}.order-list{display:grid;gap:9px;margin:17px 0}.rank-row{display:grid;grid-template-columns:40px 1fr auto;gap:9px;align-items:center;background:#ffffff08;border:1px solid var(--line);padding:10px;border-radius:13px}.medal{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#7868ee25;font-weight:bold}.rank-row select{padding:10px;min-width:0}.points{color:var(--good);font-weight:bold;font-size:12px}
+.footer-note{text-align:center;color:#777487;font-size:10px;margin:17px 0 0}
+@media(min-width:560px){body{padding-top:26px}.panel{padding:26px}.memory-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">LAMMA <small>لَمّة تَجمعنا، ولُعبة تَمتعنا</small></div><a class="back" href="./index.html">← الصفحة الرئيسية</a></div>
+
+  <section id="setup" class="panel">
+    <div class="step">الخطوة 1 من 4</div><h1>من أنا؟ 🙋</h1>
+    <p>كل لاعب لديه صورة سرية. اعرضوها لأصحابكم دون أن يراها صاحبها، ثم اسألوا بالتناوب حتى يكتشف الجميع هويتهم.</p>
+    <div class="field"><label for="playerName">أسماء اللاعبين</label><div class="row"><input id="playerName" maxlength="18" placeholder="اكتب اسم اللاعب"><button class="btn" id="addPlayer">إضافة</button></div><div id="players" class="players"></div><div class="note">اللعبة تحتاج لاعبين على الأقل. أضيفوا أسماء الشلة قبل البدء.</div></div>
+    <div class="field"><label for="category">اختاروا التصنيف</label><select id="category">
+      <option value="animals">🐾 الحيوانات</option><option value="countries">🌍 الدول</option><option value="food">🍽️ الأطعمة</option><option value="footballers">⚽ لاعبو كرة القدم</option><option value="youtubers">▶️ اليوتيوبرز</option>
+    </select></div>
+    <button class="btn full" id="startBtn">ابدأوا توزيع الصور</button>
+  </section>
+
+  <section id="reveal" class="panel hidden">
+    <div class="step">الخطوة 2 من 4 · توزيع الصور</div><div class="counter" id="revealCount"></div><h2 id="revealTitle">مرّروا الهاتف</h2><p id="revealHint">أعطوا الهاتف للاعب المحدد، ووجّهوا الشاشة نحو بقية اللاعبين.</p>
+    <div id="imageArea" class="reveal-card hidden"></div>
+    <div id="revealCover" class="turnbox"><div class="big-emoji">🎴</div><div class="turn-name" id="revealPlayer"></div><p>جهّزوا الهاتف، ولا تجعلوا اللاعب يرى الشاشة.</p></div>
+    <button class="btn full" id="showImage">اعرض الصورة لأصحابك</button>
+    <button class="btn secondary full hidden" id="hideImage">إخفاء الصورة وتسليم الهاتف</button>
+  </section>
+
+  <section id="memory" class="panel hidden">
+    <div class="step">الخطوة 3 من 4 · تذكّروا الصور</div><h2>اختار صورتك</h2><p>نسيت صورة أحد المشاركين؟ اضغط اسمه لعرض صورته لبقية المجموعة. صاحب الصورة لا ينظر إلى الشاشة!</p>
+    <div id="memoryPlayers" class="memory-list"></div><div id="memoryImage" class="reveal-card hidden"></div>
+    <button class="btn full" id="goPlay">انتهينا، إلى الأسئلة</button>
+  </section>
+
+  <section id="play" class="panel hidden">
+    <div class="step">الخطوة 4 من 4 · وقت الأسئلة</div><h2>اكتشفوا هويتكم!</h2><p>اسألوا بالتناوب، والإجابة تكون بنعم أو لا. من يكتشف كلمته يستمر في الإجابة عن أسئلة الآخرين.</p>
+    <div class="turnbox"><div class="turn-num" id="turnCount"></div><div class="turn-name" id="turnName"></div><p style="margin:8px 0 0">حان دورك في طرح سؤال.</p></div>
+    <div class="row"><button class="btn secondary" id="prevTurn">السابق</button><button class="btn" id="nextTurn" style="flex:1">التالي</button></div>
+    <div class="note">عندما تنتهي المجموعة من اكتشاف جميع الكلمات، اضغطوا زر إنهاء الجولة لتسجيل المراكز.</div>
+    <button class="btn good full" id="finishRound">انتهت الجولة – ترتيب الفائزين</button>
+  </section>
+
+  <section id="ranking" class="panel hidden">
+    <div class="step">تسجيل نتيجة الجولة</div><h2>🏆 من اكتشف كلمته أولًا؟</h2><p>اختاروا أصحاب المراكز بالترتيب. لا يمكن اختيار اللاعب نفسه مرتين. الأول 3 نقاط، الثاني نقطتان، الثالث نقطة، والبقية صفر.</p>
+    <div id="rankRows" class="order-list"></div>
+    <button class="btn full" id="saveResults">اعتماد النقاط</button><button class="btn secondary full" id="backToPlay">العودة للأسئلة</button>
+  </section>
+
+  <section id="results" class="panel hidden">
+    <div class="center"><div class="big-emoji">🏆</div><h1>نتائج الجولة</h1><p>تم تسجيل نقاط هذه الجولة على هذا الجهاز.</p></div>
+    <div id="resultList" class="order-list"></div>
+    <button class="btn full" id="newRound">جولة جديدة بنفس اللاعبين</button><a class="btn secondary full" style="display:block;text-align:center;text-decoration:none;margin-top:9px" href="./index.html">العودة إلى LAMMA</a>
+  </section>
+  <div class="footer-note">LAMMA · اللعب مع الشلة من جوال واحد</div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const screens = ['setup','reveal','memory','play','ranking','results'];
+  const categoryNames = {animals:'الحيوانات',countries:'الدول',food:'الأطعمة',footballers:'لاعبو كرة القدم',youtubers:'اليوتيوبرز'};
+  let library = null, players = [], assignments = [], revealIndex = 0, turnIndex = 0, rankChoices = [];
+  function screen(id){ screens.forEach(s => $(s).classList.toggle('hidden',s!==id)); window.scrollTo({top:0,behavior:'smooth'}); }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function renderPlayers(){
+    $('players').innerHTML = players.map((p,i)=>`<span class="player-chip">${escapeHtml(p)} <button aria-label="حذف ${escapeHtml(p)}" data-remove="${i}">×</button></span>`).join('');
+    $('players').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{players.splice(+b.dataset.remove,1);renderPlayers();}));
+  }
+  function addPlayer(){
+    const name=$('playerName').value.trim();
+    if(!name)return;
+    if(players.some(p=>p.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('هذا الاسم موجود بالفعل.');return;}
+    if(players.length>=20){alert('الحد الأقصى 20 لاعبًا في الجولة.');return;}
+    players.push(name);$('playerName').value='';$('playerName').focus();renderPlayers();
+  }
+  $('addPlayer').addEventListener('click',addPlayer);
+  $('playerName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer();}});
+  async function loadLibrary(){
+    if(library)return library;
+    const r=await fetch('./manifest.json');if(!r.ok)throw new Error('تعذر تحميل manifest.json');
+    library=await r.json();return library;
+  }
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function assignedCard(i){return assignments[i];}
+  async function startGame(){
+    if(players.length<2){alert('أضيفوا لاعبين على الأقل للبدء.');return;}
+    $('startBtn').disabled=true;$('startBtn').textContent='جارٍ تجهيز الصور…';
+    try{
+      const data=await loadLibrary(), cat=$('category').value, pool=[...(data.categories[cat]||[])];
+      if(pool.length<players.length){alert('عدد الصور في هذا التصنيف أقل من عدد اللاعبين. اختاروا تصنيفًا آخر أو قلّلوا اللاعبين.');return;}
+      shuffle(pool);assignments=players.map((name,i)=>({...pool[i],player:name,category:cat}));
+      revealIndex=0;turnIndex=0;showRevealStep();screen('reveal');
+    }catch(e){alert('لم نتمكن من قراءة مكتبة الصور. تأكدوا أن مجلد الصور وmanifest.json موجودان بجانب صفحة اللعبة.');}
+    finally{$('startBtn').disabled=false;$('startBtn').textContent='ابدأوا توزيع الصور';}
+  }
+  $('startBtn').addEventListener('click',startGame);
+  function showRevealStep(){
+    const a=assignedCard(revealIndex);
+    $('revealCount').textContent=`اللاعب ${revealIndex+1} من ${players.length}`;
+    $('revealPlayer').textContent=a.player;
+    $('revealTitle').textContent='مرّروا الهاتف إلى '+a.player;
+    $('revealHint').textContent='وجّهوا الشاشة نحو بقية اللاعبين، وصاحب الصورة لا ينظر إليها.';
+    $('imageArea').classList.add('hidden');$('revealCover').classList.remove('hidden');
+    $('showImage').classList.remove('hidden');$('hideImage').classList.add('hidden');
+    $('imageArea').innerHTML=`<img src="./${a.image}" alt="صورة سرية"><div class="word">${escapeHtml(a.name)}</div>`;
+  }
+  $('showImage').addEventListener('click',()=>{
+    $('imageArea').classList.remove('hidden');$('revealCover').classList.add('hidden');
+    $('showImage').classList.add('hidden');$('hideImage').classList.remove('hidden');
+  });
+  $('hideImage').addEventListener('click',()=>{
+    revealIndex++;
+    if(revealIndex<players.length)showRevealStep();
+    else{buildMemory();screen('memory');}
+  });
+  function buildMemory(){
+    $('memoryPlayers').innerHTML=players.map((p,i)=>`<button class="memory-btn" data-memory="${i}">👁️ صورة ${escapeHtml(p)}</button>`).join('');
+    $('memoryPlayers').querySelectorAll('[data-memory]').forEach(b=>b.addEventListener('click',()=>{
+      const a=assignedCard(+b.dataset.memory);
+      $('memoryImage').innerHTML=`<div class="counter">صورة ${escapeHtml(a.player)} — لا تجعلوا صاحبها يراها</div><img src="./${a.image}" alt="صورة سرية"><div class="word">${escapeHtml(a.name)}</div>`;
+      $('memoryImage').classList.remove('hidden');
+    }));
+  }
+  $('goPlay').addEventListener('click',()=>{turnIndex=0;renderTurn();screen('play');});
+  function renderTurn(){
+    $('turnCount').textContent=`الدور ${turnIndex+1} من ${players.length}`;
+    $('turnName').textContent=players[turnIndex];
+  }
+  $('nextTurn').addEventListener('click',()=>{turnIndex=(turnIndex+1)%players.length;renderTurn();});
+  $('prevTurn').addEventListener('click',()=>{turnIndex=(turnIndex-1+players.length)%players.length;renderTurn();});
+  $('finishRound').addEventListener('click',()=>{rankChoices=Array(Math.min(3,Math.max(1,players.length-1))).fill('');buildRankRows();screen('ranking');});
+  function buildRankRows(){
+    const labels=['المركز الأول · 3 نقاط','المركز الثاني · نقطتان','المركز الثالث · نقطة واحدة'];
+    $('rankRows').innerHTML=rankChoices.map((v,i)=>`<div class="rank-row"><div class="medal">${i+1}</div><div style="font-size:12px;font-weight:bold">${labels[i]}</div><select data-rank="${i}"><option value="">اختار اللاعب</option>${players.map(p=>`<option value="${escapeHtml(p)}" ${v===p?'selected':''}>${escapeHtml(p)}</option>`).join('')}</select></div>`).join('');
+    $('rankRows').querySelectorAll('select').forEach(sel=>sel.addEventListener('change',()=>{
+      const idx=+sel.dataset.rank;rankChoices[idx]=sel.value;
+      const chosen=rankChoices.filter(Boolean);
+      if(new Set(chosen).size!==chosen.length){alert('لا يمكن اختيار اللاعب نفسه في أكثر من مركز.');rankChoices[idx]='';buildRankRows();return;}
+      buildRankRows();
+    }));
+  }
+  $('backToPlay').addEventListener('click',()=>screen('play'));
+  $('saveResults').addEventListener('click',()=>{
+    const selected=rankChoices.filter(Boolean);
+    if(selected.length!==rankChoices.length){alert('اختاروا اللاعب صاحب كل مركز قبل اعتماد النتيجة.');return;}
+    if(new Set(selected).size!==selected.length){alert('راجعوا المراكز؛ لا يمكن تكرار اللاعب.');return;}
+    const points={};players.forEach(p=>points[p]=0);
+    if(rankChoices[0])points[rankChoices[0]]=3;
+    if(rankChoices[1])points[rankChoices[1]]=2;
+    if(rankChoices[2])points[rankChoices[2]]=1;
+    let totals={};try{totals=JSON.parse(localStorage.getItem('lamma_whoami_scores')||'{}');}catch(e){}
+    players.forEach(p=>totals[p]=(totals[p]||0)+points[p]);
+    localStorage.setItem('lamma_whoami_scores',JSON.stringify(totals));
+    $('resultList').innerHTML=players.map((p,i)=>`<div class="rank-row"><div class="medal">${points[p]===3?'🥇':points[p]===2?'🥈':points[p]===1?'🥉':'—'}</div><div><b>${escapeHtml(p)}</b><div class="counter">مجموعه: ${totals[p]||0} نقطة</div></div><div class="points">+${points[p]}</div></div>`).join('');
+    screen('results');
+  });
+  $('newRound').addEventListener('click',()=>{assignments=[];rankChoices=[];screen('setup');});
+})();
+</script>
+</body></html>
