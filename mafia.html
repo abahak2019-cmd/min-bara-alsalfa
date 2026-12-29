@@ -23,15 +23,15 @@ const OPT=['silencer','sniper','joker','bomber'];
 const T={start:'أهلاً بكم في لعبة المافيا',cards:'كل واحد يشوف دوره بالسر ويمرر الجوال',sleep_all:'الكل ينام',mafia_wake:'المافيا اصحوا واختاروا ضحيتكم',mafia_sleep:'المافيا ناموا',silencer_wake:'المسكت اصحى واختار من تسكته',silencer_sleep:'المسكت نام',doctor_wake:'الطبيب اصحى واختار من تحميه',doctor_sleep:'الطبيب نام',detective_wake:'المحقق اصحى واختار من تفحصه',detective_sleep:'المحقق نام',sniper_wake:'القناص اصحى، تبغى تطلق ولا لا؟',sniper_sleep:'القناص نام',wake_all:'الكل يصحى',one_dead:'للأسف، فيه واحد انقتل الليلة',two_dead:'ليلة دامية، انقتل أكثر من واحد',no_dead:'الحمد لله، الكل نجا',silenced:'وفيه واحد ممنوع يتكلم اليوم',discuss:'ابدؤوا النقاش',vote:'ابدؤوا التصويت',tie:'تعادل، محد يطلع',voted_out:'تم إعدام اللاعب',joker_win:'ضحك عليكم! الجوكر فاز',suicide:'الانتحاري بياخذ أحد معه',bomber:'بوم! البومبر انفجر',mafia_win:'المافيا فازت',citizens_win:'المواطنين فازوا'};
 const app=document.getElementById('app'),player=new Audio(),clips={};
 // تحميل التسجيلات مسبقاً؛ الملف الناقص ينقرأ بصوت الجوال
-for(const k in T)fetch('mafia/audio/'+k+'.mp3').then(r=>r.ok?r.blob():null).then(b=>{if(b)clips[k]=URL.createObjectURL(b)}).catch(()=>{});
+for(const k in T)fetch('audio/'+k+'.mp3').then(r=>r.ok?r.blob():null).then(b=>{if(b)clips[k]=URL.createObjectURL(b)}).catch(()=>{});
 function tts(k){return new Promise(done=>{if(!window.speechSynthesis)return setTimeout(done,2000);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T[k]);u.lang='ar-SA';u.onend=u.onerror=done;speechSynthesis.speak(u);setTimeout(done,7000)})}
 function say(k){if(!clips[k])return tts(k);return new Promise(done=>{player.onended=done;player.src=clips[k];player.play().catch(()=>tts(k).then(done))})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function screen(html,buttons=[],grid){app.innerHTML=html+`<div class="${grid?'grid':''}"></div>`;return new Promise(res=>{for(const [text,val,alt] of buttons){const b=document.createElement('button');b.className='btn'+(alt?' alt':'');b.textContent=text;b.onclick=()=>res(val);app.lastChild.append(b)}})}
 const pick=(title,list,extra=[])=>screen(`<h2>${title}</h2>`,[...list.map(p=>[p.name,p,true]),...extra],true);
-const art=k=>`<div class="card"><img src="mafia/cards/${k}.jpg" alt="" onload="this.nextSibling.remove()" onerror="this.remove()"><div>${R[k][1]}</div></div>`;
-for(const k in R)fetch('mafia/cards/'+k+'.jpg').catch(()=>{});
+const art=k=>`<div class="card"><img src="cards/${k}.jpg" alt="" onload="this.nextSibling.remove()" onerror="this.remove()"><div>${R[k][1]}</div></div>`;
+for(const k in R)fetch('cards/'+k+'.jpg').catch(()=>{});
 let P=[],used={};
 const alive=()=>P.filter(p=>p.alive),isMafia=p=>p.role==='mafia'||p.role==='silencer';
 
