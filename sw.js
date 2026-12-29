@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamma-v12';
+const CACHE_NAME = 'lamma-v13';
 
 const FILES_TO_CACHE = [
   './',
@@ -7,6 +7,8 @@ const FILES_TO_CACHE = [
   './witness.html',
   './who-am-i.html',
   './mafia.html',
+  './lamma.js',
+  './lamma-logo.png',
   './feedback.js',
   './analytics.js',
   './manifest.webmanifest',

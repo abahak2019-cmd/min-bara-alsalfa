@@ -73,6 +73,7 @@
     status.textContent = read().length ? 'انحفظت، وبترسل أول ما يرجع النت.' : 'تم الإرسال، شكرًا!';
   };
 
+  window.lammaSend = (name, message) => { try { write([...read(), { name, message }]); } catch (e) {} flush(); };
   window.addEventListener('online', flush);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });
   flush();

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="./lamma.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121318">
@@ -175,7 +176,7 @@ input,select{width:100%;background:#11121a;border:1px solid var(--line);color:va
     players.forEach(p=>totals[p]=(totals[p]||0)+points[p]);
     localStorage.setItem('lamma_whoami_scores',JSON.stringify(totals));
     $('resultList').innerHTML=players.map((p,i)=>`<div class="rank-row"><div class="medal">${points[p]===3?'🥇':points[p]===2?'🥈':points[p]===1?'🥉':'—'}</div><div><b>${escapeHtml(p)}</b><div class="counter">مجموعه: ${totals[p]||0} نقطة</div></div><div class="points">+${points[p]}</div></div>`).join('');
-    screen('results');
+    screen('results');window.Lamma?.round('whoami');
   });
   $('newRound').addEventListener('click',()=>{assignments=[];rankChoices=[];screen('setup');});
 })();
