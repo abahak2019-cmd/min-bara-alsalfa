@@ -160,7 +160,7 @@ function result(){
  view(`<h1>${r.win?'قدّها وقدود! 😎':'طلع كلام بس! 😂'}</h1><p>${nm(r.high)} جاب ${r.count} من ${r.bid}</p><h2>+${r.pts} لـ ${nm(r.who)}</h2>${board()}
  <button class="btn gold" id="next">${c?'شوفوا البطل 🏆':'الجولة الجاية'}</button><button class="btn alt" id="end">إنهاء المباراة</button>`);
  on('next',()=>c?winner():newRound());
- on('end',()=>{if(confirm('تنهون المباراة؟')){G=null;save();setup()}});
+ on('end',()=>{G=null;save();setup()});
 }
 function winner(){
  const c=champion();
