@@ -139,4 +139,26 @@ if ('serviceWorker' in navigator) {
  $('send').onclick=()=>{if(!score)return;window.lammaSend?.('تقييم بعد ساعة',`${score}/5 ${$('note').value.trim()}`);done()};
  rate();
 })();
-</script><script src="./analytics.js"></script></body></html>
+</script><script src="./analytics.js"></script>
+<!-- رسالة الترحيب: تظهر أول مرة فقط -->
+<div class="overlay" id="welcomeOverlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<h2 id="welcomeTitle">أهلاً بك في «لَمّة» (نسخة تجريبية)</h2>
+<ul>
+<li>6 ألعاب جماعية بجوال واحد وبدون إنترنت (لكل لعبة شرحها).</li>
+<li>لتثبيتها: ⋮ ثم <bdi>Install / Add to Home screen</bdi>.</li>
+<li>رأيك أو اقتراحك في آخر الصفحة عبر «شارك رأيك» (بدون حساب).</li>
+</ul>
+<button class="play" id="welcomeStart" style="display:block;width:100%;border:0">ابدأ اللعب</button>
+</section></div>
+<script>
+(function(){
+ const KEY='lamma-welcome-seen',box=document.getElementById('welcomeOverlay');
+ try{if(localStorage.getItem(KEY))return}catch(e){}
+ box.classList.add('open');document.body.style.overflow='hidden';
+ document.getElementById('welcomeStart').onclick=()=>{
+  try{localStorage.setItem(KEY,'1')}catch(e){}
+  closeDialog('welcomeOverlay');
+ };
+})();
+</script>
+</body></html>
