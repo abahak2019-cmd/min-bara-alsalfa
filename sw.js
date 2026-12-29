@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamma-v13';
+const CACHE_NAME = 'lamma-v14';
 
 const FILES_TO_CACHE = [
   './',
@@ -18,6 +18,30 @@ const FILES_TO_CACHE = [
 
 // ملفات المافيا: إذا نقص ملف ما يتعطل باقي التطبيق
 const MAFIA_FILES = [
+  './assets/ace.jpg',
+  './assets/bdice.png',
+  './assets/bronze.png',
+  './assets/bunting.png',
+  './assets/card-back.jpg',
+  './assets/gold.png',
+  './assets/impostor.jpg',
+  './assets/king.jpg',
+  './assets/mafia-bg.jpg',
+  './assets/mafia-logo.jpg',
+  './assets/mafia.jpg',
+  './assets/man.jpg',
+  './assets/najwa.woff2',
+  './assets/pcard.png',
+  './assets/pdice.png',
+  './assets/popper.png',
+  './assets/silver.png',
+  './assets/sleep.mp4',
+  './assets/thmanyah.otf',
+  './assets/wake.mp4',
+  './assets/wdice.png',
+  './assets/whoami.jpg',
+  './assets/witness.jpg',
+  './assets/woman.jpg',
   './audio/bomber.mp3',
   './audio/cards.mp3',
   './audio/citizens_win.mp3',

@@ -23,3 +23,15 @@
   setInterval(()=>{if(document.hidden||Date.now()-touched>300000)return;const p=fresh();p.played+=15;p.mins+=15;if(p.mins>=600){p.mins=0;add(p,1)}save(p)},15000);
  }
 })();
+
+// الخطوط وثيم كل لعبة
+(function(){
+ const T={mafia:['#0c0708','#1d0f12','#a3202c','#7d2a30'],game:['#100d20','#1f1938','#7c55e0','#4a3a7a'],witness:['#07121a','#0f2230','#1f7a8c','#24485a'],'who-am-i':['#170f16','#2a1b26','#b4603c','#5c3a45']};
+ let css=`@font-face{font-family:Najwa;src:url(assets/najwa.woff2) format('woff2');font-display:swap}@font-face{font-family:Thmanyah;src:url(assets/thmanyah.otf) format('opentype');font-display:swap}
+ h1,h2,h3{font-family:Thmanyah,Tahoma,serif!important}.pname,#revealPlayer,#turnName,.flip-player{font-weight:900!important;font-size:1.45em!important;color:#ffd978!important}.flip-player{font-size:21px!important}`;
+ const k=(location.pathname.match(/(mafia|witness|who-am-i|game)(\.html)?$/)||[])[1];
+ if(k){const[bg,card,ac,line]=T[k];css+=`:root{--bg:${bg}!important;--card:${card}!important;--card2:${card}!important;--soft:${card}!important;--accent:${ac}!important;--accent2:${ac}!important;--line:${line}!important}
+ body{background:radial-gradient(ellipse at 50% 0,${ac}33,transparent 45%),${bg}!important}.panel{background:linear-gradient(160deg,${card},${bg})!important}`}
+ const add=()=>{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)};
+ document.readyState==='loading'?addEventListener('DOMContentLoaded',add):add();
+})();
