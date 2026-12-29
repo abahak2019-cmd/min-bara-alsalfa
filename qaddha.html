@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1614">
+<title>قدّها؟ | LAMMA</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--bg:#0b1614;--card:#14241f;--txt:#f5f3ea;--muted:#b4c2bb;--line:#2f574a;--accent:#1d8a6c;--gold:#ffd978}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#1d8a6c44,transparent 45%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;padding:16px 13px 32px;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35;cursor:default}
+.wrap{width:min(100%,520px);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px;font-weight:900}.top a,.top button{color:var(--txt);text-decoration:none;font-size:12px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:none}
+.panel{background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--line);border-radius:23px;padding:20px;text-align:center}
+h1,h2,h3{margin:8px 0}p{color:var(--muted);line-height:1.8;font-size:14px;margin:8px 0}
+input{width:100%;min-width:0;background:#0006;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+.row{display:flex;gap:8px;align-items:stretch}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;margin-top:10px;font-weight:bold;background:var(--accent);color:#fff}
+.btn.alt{background:#ffffff0b;border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#241a00}.btn.red{background:#8f2b33}
+.row .btn{margin-top:0}.row .add{width:auto;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.chip{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:8px 13px;font-size:13px}.chip.on{background:var(--accent);border-color:var(--gold)}.chip.out{opacity:.35;text-decoration:line-through}.chip.now{border:2px solid var(--gold)}
+.cat{font-size:clamp(24px,7vw,32px);line-height:1.5;border:2px dashed var(--gold);border-radius:18px;padding:18px 12px;margin:12px 0;font-family:Thmanyah,Tahoma,serif}
+.pname{color:var(--gold)}
+.num{font-size:84px;font-weight:900;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.step{display:flex;justify-content:center;align-items:center;gap:22px}.step button{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;font-size:30px}
+.tap{width:210px;height:210px;border-radius:50%;border:6px solid var(--gold);background:var(--accent);font-size:64px;font-weight:900;margin:10px auto;display:block;user-select:none;-webkit-user-select:none}.tap small{display:block;font-size:14px}.tap:active{transform:scale(.96)}
+.time{height:12px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:8px 0}.time b{display:block;height:100%;width:100%;background:var(--gold)}.time.low b{background:#ff5a5f}
+.score{display:flex;justify-content:space-between;padding:10px 14px;margin-top:6px;border:1px solid var(--line);border-radius:12px}
+ul{text-align:right;line-height:1.9;font-size:14px;padding-inline-start:20px}
+dialog{width:min(92vw,420px);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:18px}dialog::backdrop{background:#000b}
+</style></head><body><main class="wrap">
+<div class="top"><a href="./index.html">← الرئيسية</a><span>LAMMA · قدّها؟</span><button id="helpBtn">كيف نلعب؟</button></div>
+<section class="panel" id="app"></section></main>
+<dialog id="help"><h2>كيف تلعبون؟</h2><ul>
+<li>تطلع فئة، مثلاً «دول أفريقية».</li>
+<li><b>المزاد:</b> كل واحد بدوره يا يزيد («أقدر أذكر 6») يا ينسحب.</li>
+<li>آخر واحد يبقى لازم <b>يثبت كلامه</b> قبل ما يخلص الوقت.</li>
+<li>اللي زايد قبله هو <b>الحَكَم</b>: ياخذ الجوال ويضغط مع كل إجابة صحيحة. المكررة ما تنحسب.</li>
+<li>نجح: نقطتين، و3 إذا كان رقمه جريء 🔥. فشل: نقطتين للحَكَم.</li>
+<li>كل لاعب عنده مرة وحدة بالمباراة: 🔄 تغيير الفئة (وقت ما يبدأ المزاد)، ✖️2 دبل النقاط، ⏱ وقت زيادة.</li>
+</ul><form method="dialog"><button class="btn">فهمت</button></form></dialog>
+<script src="./lamma.js"></script>
+<script>
+// [الفئة, رقم الجرأة]
+const PACKS={
+'منوعات 🎲':[['أشياء تلقاها في المطبخ',12],['مهن تبدأ صباحاً بكري',7],['أشياء لونها أحمر',10],['حيوانات تعيش في الماء',9],['أشياء تنشحن بالكهرباء',9],['أجزاء السيارة',11],['أشياء تاخذها للبحر',9],['آلات موسيقية',7],['أشياء في حقيبة المدرسة',10],['رياضات تنلعب بكرة',8],['أشياء مدورة',10],['حيوانات أطول من الإنسان',6],['أسباب تخليك تتأخر',8],['أشياء تنفتح وتنغلق',10],['مهن يلبس صاحبها زي خاص',8]],
+'أكل 🍕':[['فواكه',14],['خضروات',13],['أكلات فيها رز',6],['حلويات عربية',8],['مشروبات ساخنة',6],['أنواع جبن',5],['أكلات تنأكل باليد',9],['بهارات وتوابل',8],['ماركات شوكولاتة',7],['أشياء تنحط على البيتزا',9],['أكلات رمضان',9],['أشياء طعمها حامض',7]],
+'جغرافيا 🌍':[['دول عربية',14],['دول أفريقية',12],['دول أوروبية',14],['عواصم آسيوية',8],['دول علمها فيه اللون الأخضر',10],['مدن على البحر',10],['أنهار مشهورة',5],['دول تبدأ بحرف الألف',9],['ولايات جزائرية',18],['مدن سعودية',10],['جزر',6],['دول في أمريكا الجنوبية',7]],
+'رياضة ⚽':[['أندية أوروبية',15],['لاعبين عرب',10],['منتخبات لعبت كأس العالم',15],['مدربين كرة قدم',8],['ملاعب مشهورة',6],['رياضات أولمبية',12],['لاعبين لبسوا رقم 10',6],['أندية عربية',12],['حراس مرمى',7]],
+'ثقافة 🧠':[['أنبياء ذكروا في القرآن',15],['سور تبدأ بحرف الميم',7],['كواكب وأجرام في السماء',8],['أعضاء داخل جسم الإنسان',9],['اختراعات غيرت العالم',9],['لغات',12],['معادن وعناصر كيميائية',12],['شخصيات كرتونية',14],['تطبيقات في الجوال',14],['ماركات سيارات',15]]
+};
+const app=document.getElementById('app'),KEY='lamma-qaddha';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+let saved=read(),names=saved.names||[],packs=saved.packs||Object.keys(PACKS).slice(0,3),target=saved.target||10,G=saved.G||null,timer=0,lock=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names,packs,target,G}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const view=html=>{clearInterval(timer);app.innerHTML=html;scrollTo(0,0)};
+const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+const nm=i=>`<b class="pname">${esc(G.players[i].name)}</b>`;
+$('helpBtn').onclick=()=>$('help').showModal();
+let audio;
+function beep(f,d=.12){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+
+function setup(){
+ view(`<h1>قدّها؟ 😏</h1><p>زايد على أصحابك… بس لازم تثبت كلامك.</p>
+ <div class="row"><input id="name" maxlength="18" placeholder="اسم اللاعب"><button class="btn add" id="add">إضافة</button></div>
+ <div class="chips" id="list"></div><p id="hint"></p>
+ <h3>التصنيفات</h3><div class="chips">${Object.keys(PACKS).map(k=>`<button class="chip ${packs.includes(k)?'on':''}" data-p="${k}">${k}</button>`).join('')}</div>
+ <h3>الفوز عند</h3><div class="chips">${[7,10,15].map(n=>`<button class="chip ${n===target?'on':''}" data-t="${n}">${n} نقاط</button>`).join('')}</div>
+ <button class="btn gold" id="startBtn">يلا نبدأ</button>`);
+ const list=()=>{$('list').innerHTML=names.map((n,i)=>`<button class="chip" data-i="${i}">${esc(n)} ×</button>`).join('');$('hint').textContent=names.length<2?'أضيفوا لاعبين على الأقل (2 إلى 12)':'اضغط على الاسم لحذفه';$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{names.splice(+b.dataset.i,1);save();list()})};
+ const add=()=>{const v=$('name').value.trim();if(!v)return;if(names.includes(v))return $('hint').textContent='هذا الاسم موجود';if(names.length>=12)return $('hint').textContent='الحد 12 لاعب';names.push(v);$('name').value='';$('name').focus();save();list()};
+ list();on('add',add);$('name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;packs=packs.includes(k)?packs.filter(x=>x!==k):[...packs,k];b.classList.toggle('on');save()});
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{target=+b.dataset.t;app.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));save()});
+ on('startBtn',()=>{if(names.length<2)return $('hint').textContent='تحتاجون لاعبين على الأقل';if(!packs.some(p=>PACKS[p]))return $('hint').textContent='اختاروا تصنيف واحد على الأقل';
+  G={players:names.map(n=>({name:n,score:0,swap:true,dbl:true,time:true})),round:0,used:[]};newRound()});
+}
+
+function draw(){
+ const all=packs.flatMap(p=>PACKS[p]||[]);let free=all.filter(c=>!G.used.includes(c[0]));
+ if(!free.length){G.used=[];free=all}
+ const c=free[Math.floor(Math.random()*free.length)];G.used.push(c[0]);return c;
+}
+function newRound(){
+ const n=G.players.length,start=G.round%n;G.round++;
+ G.r={cat:draw(),start,turn:start,bid:0,high:null,prev:null,out:[],double:false,count:0,stage:'bid'};
+ save();bidding();
+}
+const nextIn=(from)=>{const n=G.players.length;let i=from;do i=(i+1)%n;while(G.r.out.includes(i));return i};
+
+function bidding(){
+ const r=G.r,p=G.players[r.turn];let val=r.bid+1;
+ view(`<p>الجولة ${G.round} — المزاد</p><div class="cat">${r.cat[0]}</div><p>🔥 رقم الجرأة: ${r.cat[1]}</p>
+ <p>${r.high===null?'ما أحد زايد لسا':`أعلى مزايدة: ${r.bid} — ${nm(r.high)}`}</p>
+ <h2>دور ${nm(r.turn)}</h2><p>كم واحد تقدر تذكر؟</p>
+ <div class="step"><button id="minus" aria-label="أقل">−</button><div class="num" id="val">${val}</div><button id="plus" aria-label="أكثر">+</button></div>
+ <button class="btn" id="raise">قدّها! أزايد</button>
+ ${r.high===null?'':'<button class="btn alt" id="pass">أنسحب</button>'}
+ ${r.high===null&&p.swap?'<button class="btn alt" id="swap">🔄 غيّر الفئة (مرة وحدة)</button>':''}
+ <div class="chips">${G.players.map((x,i)=>`<span class="chip ${r.out.includes(i)?'out':''} ${i===r.turn?'now':''}">${esc(x.name)} · ${x.score}</span>`).join('')}</div>`);
+ const set=v=>{val=Math.max(r.bid+1,Math.min(99,v));$('val').textContent=val};
+ on('minus',()=>set(val-1));on('plus',()=>set(val+1));
+ on('raise',()=>{if(r.high!==null&&r.high!==r.turn)r.prev=r.high;r.bid=val;r.high=r.turn;advance()});
+ on('pass',()=>{r.out.push(r.turn);advance()});
+ on('swap',()=>{p.swap=false;r.cat=draw();save();bidding()});
+}
+function advance(){
+ const r=G.r;
+ if(G.players.length-r.out.length<=1){r.judge=r.prev??(r.high+1)%G.players.length;r.stage='ready'}
+ else r.turn=nextIn(r.turn);
+ save();r.stage==='ready'?ready():bidding();
+}
+const seconds=()=>Math.min(90,10+G.r.bid*4);
+const worth=()=>(G.r.bid>=G.r.cat[1]?3:2)*(G.r.double?2:1);
+
+function ready(){
+ const r=G.r,p=G.players[r.high];
+ view(`<h2>${nm(r.high)} قال قدّها!</h2><div class="num">${r.bid}</div><div class="cat">${r.cat[0]}</div>
+ <p>الوقت: ${seconds()} ثانية</p><p>أعطوا الجوال للحَكَم ${nm(r.judge)}</p>
+ ${p.dbl||r.double?`<button class="btn ${r.double?'gold':'alt'}" id="dbl">✖️2 ${esc(p.name)}: ${r.double?'الدبل شغال':'أبغى دبل'}</button>`:''}
+ <button class="btn" id="go">جاهزين… ابدأ الوقت</button>`);
+ on('dbl',()=>{r.double=!r.double;p.dbl=!r.double;save();ready()});
+ on('go',play);
+}
+
+async function play(){
+ const r=G.r,p=G.players[r.high];r.stage='play';r.count=0;save();
+ try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
+ let total=seconds()*1000,end=Date.now()+total,last=0;
+ view(`<div class="cat">${r.cat[0]}</div><div class="time" id="bar"><b id="fill"></b></div><h2 id="sec"></h2>
+ <button class="tap" id="tap"><span id="count">0</span><small>من ${r.bid} — اضغط مع كل إجابة</small></button>
+ <button class="btn alt" id="undo">↩︎ تراجع عن آخر ضغطة</button>
+ ${p.time?`<button class="btn alt" id="more">⏱ +15 ثانية لـ ${esc(p.name)}</button>`:''}
+ <button class="btn red" id="giveup">استسلم</button>`);
+ const paint=()=>$('count').textContent=r.count;
+ on('tap',()=>{if(Date.now()>=end)return;r.count++;paint();beep(660,.06);navigator.vibrate?.(30);if(r.count>=r.bid)finish(true);else save()});
+ on('undo',()=>{r.count=Math.max(0,r.count-1);paint();save()});
+ on('more',()=>{p.time=false;end+=15000;total+=15000;$('more').remove();save()});
+ on('giveup',()=>finish(false));
+ const tick=()=>{const left=Math.max(0,end-Date.now()),s=Math.ceil(left/1000);
+  $('fill').style.width=left/total*100+'%';$('sec').textContent=s+' ثانية';$('bar').classList.toggle('low',s<=5);
+  if(s<=5&&s!==last&&s>0)beep(880);last=s;
+  if(!left){r.stage='over';save();beep(220,.7);navigator.vibrate?.(400);over()}};
+ tick();timer=setInterval(tick,100);
+}
+function over(){
+ const r=G.r;
+ view(`<h2>⏰ خلص الوقت!</h2><div class="num">${r.count} / ${r.bid}</div><p>الحَكَم ${nm(r.judge)}: إذا آخر إجابة انقالت قبل الجرس وما لحقت تضغط، احسبها.</p>
+ ${r.count===r.bid-1?'<button class="btn" id="yes">لحقها ✅</button>':''}<button class="btn red" id="no">ما لحق ❌</button>`);
+ on('yes',()=>{r.count++;finish(true)});on('no',()=>finish(false));
+}
+function finish(win){
+ const r=G.r,who=win?r.high:r.judge,pts=win?worth():2*(r.double?2:1);
+ G.players[who].score+=pts;r.stage='result';r.win=win;r.pts=pts;r.who=who;
+ lock?.release().catch(()=>{});lock=null;save();window.Lamma&&Lamma.round('qaddha');
+ beep(win?990:196,.4);result();
+}
+const board=()=>[...G.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'▫️'} ${esc(p.name)}</span><b>${p.score}</b></div>`).join('');
+const champion=()=>{const top=Math.max(...G.players.map(p=>p.score)),w=G.players.filter(p=>p.score===top);return top>=target&&w.length===1?w[0]:null};
+function result(){
+ const r=G.r,c=champion();
+ view(`<h1>${r.win?'قدّها وقدود! 😎':'طلع كلام بس! 😂'}</h1><p>${nm(r.high)} جاب ${r.count} من ${r.bid}</p><h2>+${r.pts} لـ ${nm(r.who)}</h2>${board()}
+ <button class="btn gold" id="next">${c?'شوفوا البطل 🏆':'الجولة الجاية'}</button><button class="btn alt" id="end">إنهاء المباراة</button>`);
+ on('next',()=>c?winner():newRound());
+ on('end',()=>{if(confirm('تنهون المباراة؟')){G=null;save();setup()}});
+}
+function winner(){
+ const c=champion();
+ view(`<div class="num">🏆</div><h1><b class="pname">${esc(c.name)}</b> بطل القعدة!</h1>${board()}<button class="btn gold" id="again">مباراة جديدة بنفس الأسماء</button><button class="btn alt" id="home">تغيير الأسماء أو التصنيفات</button>`);
+ on('again',()=>{G={players:names.map(n=>({name:n,score:0,swap:true,dbl:true,time:true})),round:0,used:G.used};newRound()});
+ on('home',()=>{G=null;save();setup()});
+}
+// استئناف المباراة إذا تسكرت الصفحة (الوقت المقطوع يبدأ من جديد)
+if(G&&G.r){const s=G.r.stage;s==='bid'?bidding():s==='over'?over():s==='result'?result():ready()}else setup();
+</script><script src="./feedback.js" data-manual></script><script src="./analytics.js"></script></body></html>
