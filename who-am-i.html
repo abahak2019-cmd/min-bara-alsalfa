@@ -70,7 +70,7 @@ input,select{width:100%;background:#11121a;border:1px solid var(--line);color:va
   <section id="results" class="panel hidden">
     <div class="center"><div class="big-emoji">🏆</div><h1>نتائج الجولة</h1><p>تم تسجيل نقاط هذه الجولة على هذا الجهاز.</p></div>
     <div id="resultList" class="order-list"></div>
-    <button class="btn full" id="newRound">جولة جديدة بنفس اللاعبين</button><a class="btn secondary full" style="display:block;text-align:center;text-decoration:none;margin-top:9px" href="./index.html">العودة إلى LAMMA</a>
+    <button type="button" class="btn secondary full" onclick="window.lammaFeedback&&lammaFeedback()">شاركنا رأيك</button><button class="btn full" id="newRound">جولة جديدة بنفس اللاعبين</button><a class="btn secondary full" style="display:block;text-align:center;text-decoration:none;margin-top:9px" href="./index.html">العودة إلى LAMMA</a>
   </section>
   <div class="footer-note">LAMMA · اللعب مع الشلة من جوال واحد</div>
 </div>
@@ -180,4 +180,4 @@ input,select{width:100%;background:#11121a;border:1px solid var(--line);color:va
   $('newRound').addEventListener('click',()=>{assignments=[];rankChoices=[];screen('setup');});
 })();
 </script>
-<script src="./analytics.js"></script></body></html>
+<script src="./analytics.js"></script><script src="./feedback.js" data-manual></script></body></html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamma-v11';
+const CACHE_NAME = 'lamma-v12';
 
 const FILES_TO_CACHE = [
   './',

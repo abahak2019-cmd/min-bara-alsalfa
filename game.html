@@ -329,6 +329,7 @@ done(){
     </div>
 
     <button onclick="startRound()">جولة جديدة (نفس التصنيفات)</button>
+    <button type="button" class="secondary" onclick="window.lammaFeedback&&lammaFeedback()">شاركنا رأيك</button>
     <button class="secondary" onclick="changeCats()">غيّر التصنيفات</button>
     <button class="secondary" onclick="goNames()">إنهاء الجلسة والرجوع للأسماء</button>
   `;
@@ -372,5 +373,5 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="./analytics.js"></script></body>
+<script src="./analytics.js"></script><script src="./feedback.js" data-manual></script></body>
 </html>

@@ -20,6 +20,7 @@
     sending = false;
   }
 
+  const manual = document.currentScript && document.currentScript.hasAttribute('data-manual');
   const style = document.createElement('style');
   style.textContent = `
   #fbOpen{display:block;margin:20px auto;padding:12px 22px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;cursor:pointer}
@@ -27,7 +28,7 @@
   #fbBox::backdrop{background:rgba(0,0,0,.65)}
   #fbBox h2{margin:0 0 12px;font-size:1.2rem}
   #fbBox input,#fbBox textarea{width:100%;box-sizing:border-box;margin-bottom:10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;font-size:16px}
-  #fbBox button{padding:11px 20px;border-radius:10px;border:0;font:inherit;cursor:pointer;background:var(--soft);color:var(--txt)}
+  #fbBox button{padding:11px 20px;border-radius:10px;border:0;font:inherit;cursor:pointer;background:var(--soft,#252333);color:var(--txt)}
   #fbBox button[type=submit]{background:var(--accent);color:#fff;margin-inline-end:8px}
   #fbStatus{min-height:1.4em;margin:10px 0 0;color:var(--muted)}`;
   document.head.appendChild(style);
@@ -47,12 +48,13 @@
       <p id="fbStatus" role="status"></p>
     </form>`;
 
-  (document.querySelector('main') || document.body).appendChild(open);
+  if (!manual) (document.querySelector('main') || document.body).appendChild(open);
   document.body.appendChild(box);
   const form = box.querySelector('form');
   const status = box.querySelector('#fbStatus');
 
   open.onclick = () => { status.textContent = ''; box.showModal(); };
+  window.lammaFeedback = open.onclick;
   box.querySelector('#fbClose').onclick = () => box.close();
 
   form.onsubmit = async e => {
