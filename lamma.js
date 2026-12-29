@@ -18,7 +18,7 @@
  window.Lamma={profile:fresh,round,save};
  fresh();
  // وقت اللعب داخل الألعاب فقط، ويوقف إذا ما فيه لمس 5 دقايق
- if(/(game|witness|who-am-i|mafia|qaddha)(\.html)?$/.test(location.pathname)){
+ if(/(game|witness|who-am-i|mafia|qaddha|maqloub)(\.html)?$/.test(location.pathname)){
   let touched=Date.now();addEventListener('pointerdown',()=>touched=Date.now());
   setInterval(()=>{if(document.hidden||Date.now()-touched>300000)return;const p=fresh();p.played+=15;p.mins+=15;if(p.mins>=600){p.mins=0;add(p,1)}save(p)},15000);
  }

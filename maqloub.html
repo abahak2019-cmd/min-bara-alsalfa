@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#160a1f">
+<title>بالمقلوب | LAMMA</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--bg:#160a1f;--card:#2a1440;--txt:#fbf4ff;--muted:#c9b6d8;--line:#6b3a8f;--accent:#b13fd1;--gold:#ffd978}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#b13fd155,transparent 45%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;padding:16px 13px 32px;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35;cursor:default}
+.wrap{width:min(100%,520px);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px;font-weight:900}.top a,.top button{color:var(--txt);text-decoration:none;font-size:12px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:none}
+.panel{background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--line);border-radius:23px;padding:20px;text-align:center}
+h1,h2,h3{margin:8px 0}p{color:var(--muted);line-height:1.8;font-size:14px;margin:8px 0}
+input{width:100%;min-width:0;background:#0006;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+.row{display:flex;gap:8px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;margin-top:10px;font-weight:bold;background:var(--accent);color:#fff}
+.btn.alt{background:#ffffff0b;border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#2a1a00}
+.row .btn{margin-top:0}.row .add{width:auto;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.chip{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:8px 13px;font-size:13px}.chip.on{background:var(--accent);border-color:var(--gold)}
+.phrase{font-size:clamp(25px,7vw,34px);line-height:1.6;border:2px dashed var(--gold);border-radius:18px;padding:18px 12px;margin:14px 0;font-family:Thmanyah,Tahoma,serif}
+.pname{color:var(--gold)}
+.mic{width:170px;height:170px;border-radius:50%;border:8px solid #ffffff22;background:#d6336c;font-size:54px;display:block;margin:14px auto;transition:box-shadow .08s}
+.mic.rec{background:#e03131;border-color:var(--gold)}
+.play{width:150px;height:150px;border-radius:50%;border:6px solid var(--gold);background:var(--accent);font-size:54px;display:block;margin:14px auto}
+.play.on{animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+.score{display:flex;justify-content:space-between;padding:10px 14px;margin-top:6px;border:1px solid var(--line);border-radius:12px}
+.clip{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}.clip .row{margin-top:8px}.clip .btn{margin:0;padding:10px 4px;font-size:12px}
+ul{text-align:right;line-height:1.9;font-size:14px;padding-inline-start:20px}
+dialog{width:min(92vw,420px);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:18px}dialog::backdrop{background:#000b}
+@media(prefers-reduced-motion:reduce){.play.on{animation:none}}
+</style></head><body><main class="wrap">
+<div class="top"><a href="./index.html">← الرئيسية</a><span>LAMMA · بالمقلوب</span><button id="helpBtn">كيف نلعب؟</button></div>
+<section class="panel" id="app"></section></main>
+<dialog id="help"><h2>كيف تلعبون؟</h2><ul>
+<li>الأول يشوف عبارة سرية ويسجلها بصوته.</li>
+<li>الجوال <b>يقلب الصوت</b> ويصير كلام من كوكب ثاني 👽</li>
+<li>الثاني يسمع المقلوب ويحاول <b>يقلده بالضبط</b> بصوته.</li>
+<li>الجوال يقلب التقليد… وتطلع العبارة (أو شي يشبهها 😂).</li>
+<li>الكل يخمّن، والمقلّد له أول محاولة.</li>
+<li>في النهاية تسمعون «أرشيف الفضايح».</li>
+</ul><p>نصيحة: مكان هادي، والجوال قريب من الفم. التسجيلات تبقى في جوالكم ولا تنرسل لأي مكان.</p><form method="dialog"><button class="btn">فهمت</button></form></dialog>
+<script src="./lamma.js"></script>
+<script>
+const LEVELS={
+'سهل 🙂':['بطيخ','شوكولاتة','مستشفى','تمساح','طيارة','برتقالة','مفتاح','عصفور','ثلاجة','سيارة','قهوة','زرافة','مدرسة','فراولة','تلفزيون','كسكس','أخطبوط','صابون'],
+'وسط 😅':['صباح الخير','وين المفتاح','أنا جوعان','كأس العالم','بيتزا بالجبن','لا تنسى الخبز','عيد ميلاد سعيد','الجو بارد اليوم','افتح الباب','قطتي تحب السمك','رايح للبحر','هات الشاحن','ما عندي رصيد','ليلة سعيدة'],
+'صعب 🤯':['القرد في عين أمه غزال','الصبر مفتاح الفرج','من جد وجد','اللي فات مات','يد واحدة ما تصفق','الوقت كالسيف','العين بصيرة واليد قصيرة','في التأني السلامة','الجار قبل الدار','كل تأخيرة فيها خيرة','على قد لحافك مد رجليك']
+};
+const app=document.getElementById('app'),KEY='lamma-maqloub';
+const $=id=>document.getElementById(id),on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let names=saved.names||[],level=saved.level||'سهل 🙂',cycles=saved.cycles||1,G=null,r=null,used=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names,level,cycles}))}catch(e){}};
+const nm=i=>`<b class="pname">${esc(G.players[i].name)}</b>`;
+$('helpBtn').onclick=()=>$('help').showModal();
+
+/* ───── الصوت ───── */
+let ctx,source=null,cancelRec=null;
+const audio=()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx};
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+function stopSound(){if(source){source.onended=null;try{source.stop()}catch(e){}source=null}document.querySelectorAll('.play.on').forEach(b=>b.classList.remove('on'))}
+function playBuf(buf,btn,rate=1){
+ stopSound();session('playback');const a=audio(),s=a.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(a.destination);
+ if(btn&&btn.classList.contains('play'))btn.classList.add('on');
+ s.onended=()=>{btn&&btn.classList.remove('on');source=null};source=s;s.start();
+}
+// قص الصمت من الأطراف ورفع الصوت
+function clean(buf){
+ const d=buf.getChannelData(0);let peak=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>peak)peak=v}
+ if(peak<.03)return null;
+ const th=peak*.08,pad=Math.floor(buf.sampleRate*.08);let a=0,b=d.length-1;while(a<b&&Math.abs(d[a])<th)a++;while(b>a&&Math.abs(d[b])<th)b--;
+ a=Math.max(0,a-pad);b=Math.min(d.length,b+pad);
+ if(b-a<buf.sampleRate*.25)return null;
+ const out=audio().createBuffer(1,b-a,buf.sampleRate),o=out.getChannelData(0),gain=.95/peak;for(let i=0;i<o.length;i++)o[i]=d[a+i]*gain;return out;
+}
+function reverse(buf){const out=audio().createBuffer(1,buf.length,buf.sampleRate);out.getChannelData(0).set(Array.from(buf.getChannelData(0)).reverse());return out}
+function stopRec(){if(cancelRec){cancelRec();cancelRec=null}}
+// زر الميكروفون: ضغطة تبدأ وضغطة توقف
+function bindMic(max,done){
+ const btn=$('mic'),msg=$('msg');let rec=null,busy=false;
+ btn.onclick=async()=>{
+  if(rec){rec.state==='recording'&&rec.stop();return}
+  if(busy)return;busy=true;stopSound();audio();msg.textContent='لحظة…';
+  let stream,dead=false;cancelRec=()=>{dead=true;if(rec&&rec.state==='recording')rec.stop();stream&&stream.getTracks().forEach(t=>t.stop())};
+  try{session('play-and-record');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){busy=false;msg.textContent='ما قدرت أوصل للميكروفون. اسمح له من إعدادات المتصفح للموقع، وجرّب مرة ثانية.';return}
+  if(dead){stream.getTracks().forEach(t=>t.stop());return}
+  const chunks=[];let timer;
+  try{rec=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());busy=false;msg.textContent='متصفحك ما يدعم التسجيل. حدّثه أو جرّب Chrome أو Safari.';return}
+  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=async()=>{
+   clearInterval(timer);stream.getTracks().forEach(t=>t.stop());session('playback');
+   if(dead)return;btn.disabled=true;btn.classList.remove('rec');msg.textContent='جاري القلب… 🔄';
+   let out=null;try{const data=await new Blob(chunks,{type:rec.mimeType}).arrayBuffer();out=clean(await audio().decodeAudioData(data))}catch(e){}
+   if(dead)return;rec=null;busy=false;
+   if(!out){btn.disabled=false;btn.textContent='🎙️';msg.textContent='ما سمعتك زين، قرّب الجوال وارفع صوتك.';return}
+   cancelRec=null;done(out);
+  };
+  rec.start();busy=false;btn.classList.add('rec');btn.textContent='⏹';const t0=Date.now();
+  timer=setInterval(()=>{const left=max-(Date.now()-t0)/1000;msg.textContent=`🔴 يسجل… ${Math.max(0,Math.ceil(left))}  — اضغط للإيقاف`;if(left<=0&&rec&&rec.state==='recording')rec.stop()},100);
+ };
+}
+
+/* ───── الشاشات ───── */
+const view=html=>{stopSound();stopRec();app.innerHTML=html;scrollTo(0,0)};
+function setup(){
+ G=null;
+ view(`<h1>بالمقلوب 🔄</h1><p>سجّل… اقلب… قلّد… واضحكوا.</p>
+ <div class="row"><input id="name" maxlength="18" placeholder="اسم اللاعب"><button class="btn add" id="add">إضافة</button></div>
+ <div class="chips" id="list"></div><p id="hint"></p>
+ <h3>المستوى</h3><div class="chips">${Object.keys(LEVELS).map(k=>`<button class="chip ${k===level?'on':''}" data-l="${k}">${k}</button>`).join('')}</div>
+ <h3>كل لاعب يقلّد</h3><div class="chips">${[1,2,3].map(n=>`<button class="chip ${n===cycles?'on':''}" data-c="${n}">${['مرة','مرتين','3 مرات'][n-1]}</button>`).join('')}</div>
+ <button class="btn gold" id="startBtn">يلا نقلبها</button>`);
+ const list=()=>{$('list').innerHTML=names.map((n,i)=>`<button class="chip" data-i="${i}">${esc(n)} ×</button>`).join('');$('hint').textContent=names.length<2?'من 2 إلى 12 لاعب':'اضغط على الاسم لحذفه';$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{names.splice(+b.dataset.i,1);save();list()})};
+ const add=()=>{const v=$('name').value.trim();if(!v)return;if(names.includes(v))return $('hint').textContent='هذا الاسم موجود';if(names.length>=12)return $('hint').textContent='الحد 12 لاعب';names.push(v);$('name').value='';$('name').focus();save();list()};
+ list();on('add',add);$('name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+ const pick=(attr,set)=>app.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{set(b.dataset[attr]);app.querySelectorAll(`[data-${attr}]`).forEach(x=>x.classList.toggle('on',x===b));save()});
+ pick('l',v=>level=v);pick('c',v=>cycles=+v);
+ on('startBtn',()=>{if(names.length<2)return $('hint').textContent='تحتاجون لاعبين على الأقل';
+  if(!navigator.mediaDevices||!window.MediaRecorder)return $('hint').textContent='هذا المتصفح ما يدعم التسجيل. افتح الموقع في Chrome أو Safari.';
+  audio();G={players:names.map(n=>({name:n,score:0})),round:0,total:names.length*cycles,archive:[]};newRound()});
+}
+function phrase(){const all=LEVELS[level]||LEVELS['سهل 🙂'];let free=all.filter(p=>!used.includes(p));if(!free.length){used=used.filter(p=>!all.includes(p));free=all}const p=free[Math.floor(Math.random()*free.length)];used.push(p);return p}
+function newRound(){
+ const n=G.players.length,k=G.round++,a=k%n,b=(a+1+Math.floor(k/n)%(n-1))%n;
+ r={a,b,text:phrase(),swapped:false,retake:true};
+ view(`<p>الجولة ${G.round} من ${G.total}</p><h2>أعطوا الجوال لـ ${nm(a)}</h2><p>${nm(b)} لا تشوف ولا تسمع! 🙈🙉<br>ابعد شوي.</p><button class="btn" id="next">أنا ${esc(G.players[a].name)}، ورّيني العبارة</button><button class="btn alt" id="quit">إنهاء المباراة</button>`);
+ on('next',speak);on('quit',()=>G.archive.length?final():setup());
+}
+function speak(){
+ view(`<p>${nm(r.a)}، قولها بوضوح وبسرعة عادية</p><div class="phrase">${esc(r.text)}</div>
+ <button class="mic" id="mic">🎙️</button><p id="msg" aria-live="polite">اضغط وتكلم، واضغط مرة ثانية لما تخلص</p>
+ ${r.swapped?'':'<button class="btn alt" id="swap">🔀 عبارة ثانية</button>'}`);
+ on('swap',()=>{r.swapped=true;r.text=phrase();speak()});
+ bindMic(6,buf=>{r.original=buf;r.reversed=reverse(buf);checkOriginal()});
+}
+function checkOriginal(){
+ view(`<h2>تسجيلك واضح؟</h2><div class="phrase">${esc(r.text)}</div><button class="btn alt" id="hear">▶️ اسمع نفسك</button><button class="btn alt" id="again">🎙️ أعد التسجيل</button><button class="btn gold" id="ok">تمام، اقلبها 🔄</button>`);
+ on('hear',()=>playBuf(r.original));on('again',speak);
+ on('ok',()=>{view(`<h2>أعطوا الجوال لـ ${nm(r.b)}</h2><p>الحين يقدر الكل يسمع المقلوب… بس العبارة سر 🤫</p><button class="btn" id="next">أنا جاهز</button>`);on('next',listen)});
+}
+function listen(){
+ view(`<h2>${nm(r.b)}، هذا كلامك الجديد 👽</h2><p>اسمعه كم مرة تبغى، واحفظ النغمة</p><button class="play" id="p" aria-label="شغّل المقلوب">▶️</button>
+ <button class="btn alt" id="slow">🐢 ببطء</button><button class="btn gold" id="go">حفظته، بقلّده</button>`);
+ on('p',()=>playBuf(r.reversed,$('p')));on('slow',()=>playBuf(r.reversed,$('p'),.7));on('go',imitate);
+}
+function imitate(){
+ view(`<h2>${nm(r.b)}، قلّد!</h2><p>قلّد الأصوات نفسها، لا تحاول تفهمها 😂</p><button class="mic" id="mic">🎙️</button><p id="msg" aria-live="polite">اضغط وقلّد، واضغط مرة ثانية لما تخلص</p>
+ <button class="btn alt" id="back">👂 أسمعه مرة ثانية</button>`);
+ on('back',listen);
+ bindMic(Math.min(10,Math.ceil(r.reversed.duration*1.5)+2),buf=>{r.imitation=buf;r.result=reverse(buf);reveal()});
+}
+function reveal(){
+ view(`<h2>لحظة الحقيقة 🥁</h2><p>اقلبوا تقليد ${nm(r.b)}… واسمعوا زين</p><button class="play" id="p" aria-label="شغّل النتيجة">▶️</button>
+ <p>${nm(r.b)} يخمّن أول، وبعده الباقين (إلا ${nm(r.a)})</p>
+ ${r.retake?'<button class="btn alt" id="retry">🔁 المقلّد يبغى محاولة ثانية</button>':''}
+ <button class="btn gold" id="show">اكشف العبارة</button>`);
+ on('p',()=>playBuf(r.result,$('p')));on('retry',()=>{r.retake=false;listen()});on('show',judge);
+}
+function judge(){
+ view(`<p>العبارة كانت</p><div class="phrase">${esc(r.text)}</div><h3>مين خمّنها صح؟</h3>
+ ${G.players.map((p,i)=>i===r.a?'':`<button class="btn alt" data-w="${i}">${esc(p.name)}${i===r.b?' (المقلّد)':''}</button>`).join('')}
+ <button class="btn alt" data-w="-1">ولا واحد 💀</button><button class="btn" id="re">▶️ نسمعها مرة ثانية</button>`);
+ on('re',()=>playBuf(r.result));
+ app.querySelectorAll('[data-w]').forEach(btn=>btn.onclick=()=>{const w=+btn.dataset.w;
+  if(w>=0){G.players[r.a].score+=1;if(w===r.b)G.players[w].score+=3;else{G.players[w].score+=2;G.players[r.b].score+=2}}
+  G.archive.push({text:r.text,a:r.a,b:r.b,original:r.original,reversed:r.reversed,imitation:r.imitation,result:r.result,got:w>=0});
+  window.Lamma&&Lamma.round('maqloub');score(w);
+ });
+}
+const board=()=>[...G.players].sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'▫️'} ${esc(p.name)}</span><b>${p.score}</b></div>`).join('');
+function score(w){
+ const last=G.round>=G.total;
+ view(`<h1>${w<0?'ولا أحد فهم شي 😂':'جابوها! 🎯'}</h1>${board()}<button class="btn gold" id="next">${last?'النتيجة وأرشيف الفضايح 🏆':'الجولة الجاية'}</button>${last?'':'<button class="btn alt" id="end">إنهاء المباراة</button>'}`);
+ on('next',()=>last?final():newRound());on('end',final);
+}
+function final(){
+ const top=Math.max(...G.players.map(p=>p.score)),w=G.players.filter(p=>p.score===top);
+ view(`<h1>🏆 ${top?w.map(p=>`<b class="pname">${esc(p.name)}</b>`).join(' و '):'تعادل الفضايح'}</h1>${board()}
+ <h2>📼 أرشيف الفضايح</h2><p>ينمسح إذا طلعتوا من الصفحة</p>
+ ${G.archive.map((c,i)=>`<div class="clip"><b>${esc(c.text)}</b> ${c.got?'✅':'❌'}<p>${esc(G.players[c.a].name)} قالها، ${esc(G.players[c.b].name)} قلّدها</p><div class="row"><button class="btn alt" data-i="${i}" data-k="original">الأصلي</button><button class="btn alt" data-i="${i}" data-k="imitation">التقليد 👽</button><button class="btn" data-i="${i}" data-k="result">النتيجة 😂</button></div></div>`).join('')}
+ <button class="btn gold" id="again">مباراة جديدة</button>`);
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>playBuf(G.archive[+b.dataset.i][b.dataset.k]));
+ on('again',setup);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()});
+setup();
+</script><script src="./feedback.js" data-manual></script><script src="./analytics.js"></script></body></html>

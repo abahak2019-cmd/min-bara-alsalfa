@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamma-v17';
+const CACHE_NAME = 'lamma-v18';
 
 const FILES_TO_CACHE = [
   './',
@@ -8,6 +8,7 @@ const FILES_TO_CACHE = [
   './who-am-i.html',
   './mafia.html',
   './qaddha.html',
+  './maqloub.html',
   './lamma.js',
   './lamma-logo.png',
   './feedback.js',
@@ -30,6 +31,7 @@ const MAFIA_FILES = [
   './assets/mafia-bg.jpg',
   './assets/mafia-logo.jpg',
   './assets/mafia.jpg',
+  './assets/maqloub.jpg',
   './assets/more-games.jpg',
   './assets/man.jpg',
   './assets/najwa.woff2',
