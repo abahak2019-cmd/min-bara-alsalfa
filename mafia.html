@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#121318">
+<title>مافيا | LAMMA</title>
+<style>
+:root{--bg:#121318;--txt:#f4f2ff;--muted:#a5a2b8;--line:#383647;--accent:#7868ee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#7868ee26,transparent 35%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;padding:16px 13px 32px}
+button,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(100%,620px);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px;font-weight:900}.top a{color:var(--txt);text-decoration:none;font-size:12px;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.panel{background:linear-gradient(150deg,#27243b,#1b1c25 62%);border:1px solid #ffffff14;border-radius:23px;padding:20px;text-align:center}
+h2{margin:8px 0}p{color:var(--muted);line-height:1.8;font-size:14px}
+textarea,select{width:100%;background:#11121a;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px}
+label{display:flex;gap:10px;align-items:center;text-align:right;padding:9px 0;font-size:14px}
+.btn{width:100%;border:0;border-radius:13px;padding:14px;margin-top:10px;font-weight:bold;background:var(--accent);color:#fff}.btn.alt{background:#ffffff0b;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{font-size:80px;margin:8px}.card img{max-width:100%;max-height:55vh;border-radius:16px}
+</style></head><body><main class="wrap">
+<div class="top"><span>LAMMA · مافيا</span><a href="./index.html">← الصفحة الرئيسية</a></div>
+<section class="panel" id="app"></section></main>
+<script>
+const R={mafia:['مافيا','🔪','اتفقوا ليلاً على ضحية، ومثّلوا البراءة نهاراً.'],doctor:['طبيب','💊','احمِ لاعباً كل ليلة. تحمي نفسك مرة واحدة فقط.'],detective:['محقق','🔎','افحص لاعباً كل ليلة.'],citizen:['مواطن','🙂','اكشف المافيا بالنقاش والتصويت.'],silencer:['مسكت','🤐','من المافيا: أسكت لاعباً كل ليلة.'],sniper:['قناص','🎯','رصاصة وحدة. إذا أصبت بريء تموت معه.'],joker:['جوكر','🃏','تفوز لوحدك إذا طلعوك بالتصويت.'],bomber:['انتحاري','🧨','إذا طلعوك بالتصويت تاخذ لاعباً معك.']};
+const OPT=['silencer','sniper','joker','bomber'];
+const T={start:'أهلاً بكم في لعبة المافيا',cards:'كل واحد يشوف دوره بالسر ويمرر الجوال',sleep_all:'الكل ينام',mafia_wake:'المافيا اصحوا واختاروا ضحيتكم',mafia_sleep:'المافيا ناموا',silencer_wake:'المسكت اصحى واختار من تسكته',silencer_sleep:'المسكت نام',doctor_wake:'الطبيب اصحى واختار من تحميه',doctor_sleep:'الطبيب نام',detective_wake:'المحقق اصحى واختار من تفحصه',detective_sleep:'المحقق نام',sniper_wake:'القناص اصحى، تبغى تطلق ولا لا؟',sniper_sleep:'القناص نام',wake_all:'الكل يصحى',one_dead:'للأسف، فيه واحد انقتل الليلة',two_dead:'ليلة دامية، انقتل أكثر من واحد',no_dead:'الحمد لله، الكل نجا',silenced:'وفيه واحد ممنوع يتكلم اليوم',discuss:'ابدؤوا النقاش',vote:'ابدؤوا التصويت',tie:'تعادل، محد يطلع',voted_out:'تم إعدام اللاعب',joker_win:'ضحك عليكم! الجوكر فاز',suicide:'الانتحاري بياخذ أحد معه',bomber:'بوم! البومبر انفجر',mafia_win:'المافيا فازت',citizens_win:'المواطنين فازوا'};
+const app=document.getElementById('app'),player=new Audio(),clips={};
+// تحميل التسجيلات مسبقاً؛ الملف الناقص ينقرأ بصوت الجوال
+for(const k in T)fetch('mafia/audio/'+k+'.mp3').then(r=>r.ok?r.blob():null).then(b=>{if(b)clips[k]=URL.createObjectURL(b)}).catch(()=>{});
+function tts(k){return new Promise(done=>{if(!window.speechSynthesis)return setTimeout(done,2000);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T[k]);u.lang='ar-SA';u.onend=u.onerror=done;speechSynthesis.speak(u);setTimeout(done,7000)})}
+function say(k){if(!clips[k])return tts(k);return new Promise(done=>{player.onended=done;player.src=clips[k];player.play().catch(()=>tts(k).then(done))})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function screen(html,buttons=[],grid){app.innerHTML=html+`<div class="${grid?'grid':''}"></div>`;return new Promise(res=>{for(const [text,val,alt] of buttons){const b=document.createElement('button');b.className='btn'+(alt?' alt':'');b.textContent=text;b.onclick=()=>res(val);app.lastChild.append(b)}})}
+const pick=(title,list,extra=[])=>screen(`<h2>${title}</h2>`,[...list.map(p=>[p.name,p,true]),...extra],true);
+const art=k=>`<div class="card"><img src="mafia/cards/${k}.jpg" alt="" onload="this.nextSibling.remove()" onerror="this.remove()"><div>${R[k][1]}</div></div>`;
+for(const k in R)fetch('mafia/cards/'+k+'.jpg').catch(()=>{});
+let P=[],used={};
+const alive=()=>P.filter(p=>p.alive),isMafia=p=>p.role==='mafia'||p.role==='silencer';
+
+async function setup(){
+ let saved='';try{saved=localStorage.getItem('lamma-mafia-names')||''}catch(e){}
+ const go=screen(`<h2>تجهيز الجولة</h2><p>اكتبوا الأسماء، كل اسم في سطر (6 على الأقل)</p><textarea id="n" rows="8">${esc(saved)}</textarea>
+ <label>عدد المافيا <select id="m"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><p>أدوار اختيارية</p>`+OPT.map(k=>`<label><input type="checkbox" value="${k}">${R[k][1]} ${R[k][0]}</label>`).join('')+'<p id="err"></p>',[['ابدأ اللعبة',1]]);
+ await go;
+ const names=[...new Set(n.value.split('\n').map(s=>s.trim()).filter(Boolean))],opts=[...app.querySelectorAll('input:checked')].map(i=>i.value);
+ const roles=[...Array(+m.value).fill('mafia'),'doctor','detective',...opts];
+ const mafiaCount=roles.filter(r=>r==='mafia'||r==='silencer').length;
+ if(names.length<6||roles.length>names.length||mafiaCount*2>=names.length){const keep=n.value;try{localStorage.setItem('lamma-mafia-names',keep)}catch(e){}alert('لازم 6 لاعبين أو أكثر، والمافيا (مع المسكت) أقل من النص، والأدوار ما تزيد عن اللاعبين');return setup()}
+ try{localStorage.setItem('lamma-mafia-names',names.join('\n'))}catch(e){}
+ while(roles.length<names.length)roles.push('citizen');
+ for(let i=roles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roles[i],roles[j]]=[roles[j],roles[i]]}
+ P=names.map((name,i)=>({name,role:roles[i],alive:true}));used={};
+ navigator.wakeLock?.request('screen').catch(()=>{});
+ await say('start');say('cards');
+ for(const p of P){
+  await screen(`<h2>مرر الجوال إلى ${esc(p.name)}</h2>`,[['أنا '+p.name+'، اعرض دوري',1]]);
+  const team=isMafia(p)?`<p>فريقك: ${P.filter(x=>x!==p&&isMafia(x)).map(x=>esc(x.name)).join('، ')||'أنت لوحدك'}</p>`:'';
+  await screen(art(p.role)+`<h2>${R[p.role][0]}</h2><p>${R[p.role][2]}</p>${team}`,[['فهمت، أخفِ الدور',1]]);
+ }
+ await screen('<h2>حطوا الجوال في النص وارفعوا الصوت</h2>',[['ابدأ الليل',1]]);
+ game();
+}
+
+// دور ليلي: إذا صاحبه ميت ننادي عليه برضو عشان ما ينكشف
+async function turn(key,act){
+ screen(`<h2>🌙 ${R[key][0]}</h2>`);await say(key+'_wake');
+ let result=null;
+ if(alive().some(p=>key==='mafia'?isMafia(p):p.role===key))result=await act();
+ else await wait(5000+Math.random()*5000);
+ screen('<h2>🌙</h2>');await say(key+'_sleep');await wait(3000);
+ return result;
+}
+const has=k=>P.some(p=>p.role===k);
+
+async function night(){
+ screen('<h2>🌙 الليل</h2>');await say('sleep_all');await wait(3000);
+ const victim=await turn('mafia',()=>pick('اختاروا الضحية',alive().filter(p=>!isMafia(p))));
+ const mute=has('silencer')?await turn('silencer',()=>pick('من تسكت؟',alive())):null;
+ const saved=await turn('doctor',async()=>{const t=await pick('من تحمي؟',alive().filter(p=>p.role!=='doctor'||!used.self));if(t.role==='doctor')used.self=true;return t});
+ await turn('detective',async()=>{const t=await pick('من تفحص؟',alive().filter(p=>p.role!=='detective'));await screen(`<h2>${esc(t.name)}</h2><h2>${isMafia(t)?'🔪 مافيا':'✅ مو مافيا'}</h2>`,[['فهمت',1]])});
+ const shot=has('sniper')?await turn('sniper',()=>used.shot?screen('<h2>ما عندك رصاص</h2>',[['تم',null]]):pick('تطلق على من؟',alive().filter(p=>p.role!=='sniper'),[['ما أطلق',null]])):null;
+
+ const dead=new Set();
+ if(victim&&victim!==saved)dead.add(victim);
+ if(shot){used.shot=true;dead.add(shot);if(!isMafia(shot)&&shot.role!=='joker')dead.add(alive().find(p=>p.role==='sniper'))}
+ dead.forEach(p=>p.alive=false);
+
+ screen('<h2>☀️ الكل يصحى</h2>');await say('wake_all');
+ const muted=mute&&mute.alive?mute:null;
+ const names=[...dead].map(p=>esc(p.name)).join('، ');
+ const view=screen(`<h2>☀️ النهار</h2><h2>${dead.size?'💀 انقتل: '+names:'الكل نجا'}</h2>${muted?`<p>🤐 ممنوع يتكلم: ${esc(muted.name)}</p>`:''}`,[['متابعة',1]]);
+ await say(dead.size>1?'two_dead':dead.size?'one_dead':'no_dead');
+ if(muted)await say('silenced');
+ await view;
+}
+
+async function day(){
+ if(await checkWin())return true;
+ say('discuss');
+ await screen('<h2>💬 النقاش</h2><p>الأحياء: '+alive().map(p=>esc(p.name)).join('، ')+'</p>',[['ابدؤوا التصويت',1]]);
+ say('vote');
+ const out=await pick('من أخذ أكثر الأصوات؟',alive(),[['تعادل',null]]);
+ if(!out){await say('tie');return false}
+ out.alive=false;
+ const view=screen(art(out.role)+`<h2>${esc(out.name)} كان ${R[out.role][0]}</h2>`,[['متابعة',1]]);
+ await say('voted_out');await view;
+ if(out.role==='joker'){await end('joker_win','🃏 الجوكر فاز');return true}
+ if(out.role==='bomber'){say('suicide');const t=await pick(esc(out.name)+'، من تاخذ معك؟',alive());t.alive=false;const boom=screen(art(t.role)+`<h2>${esc(t.name)} كان ${R[t.role][0]}</h2>`,[['متابعة',1]]);await say('bomber');await boom}
+ return checkWin();
+}
+
+async function checkWin(){
+ const m=alive().filter(isMafia).length;
+ if(!m){await end('citizens_win','🎉 المواطنين فازوا');return true}
+ if(m*2>=alive().length){await end('mafia_win','🔪 المافيا فازت');return true}
+ return false;
+}
+async function end(key,title){
+ const view=screen(`<h2>${title}</h2>`+P.map(p=>`<p>${R[p.role][1]} ${esc(p.name)}: ${R[p.role][0]}</p>`).join(''),[['جولة جديدة',1]]);
+ say(key);await view;
+}
+async function game(){
+ do{await night()}while(!await day());
+ setup();
+}
+setup();
+</script><script src="./analytics.js"></script></body></html>
