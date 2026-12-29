@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#100d20">
-<title>LAMMA | لمّة</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>LAMMA | لمّة</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300&display=swap"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--bg:#100d20;--card:#211d38;--txt:#f7f3ff;--muted:#b8b1ca;--line:#be9fff38;--accent:#8057ff;--soft:#302849}
 *{box-sizing:border-box}body{margin:0;padding:12px 12px 30px;min-height:100vh;background:radial-gradient(ellipse 90% 420px at 50% 120px,#7337be66,transparent),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
@@ -33,14 +33,17 @@ header p{font-family:Najwa,Tahoma;font-size:23px;color:#ffe3a5;text-align:center
 .deco{position:absolute;pointer-events:none;animation:float 7s ease-in-out infinite alternate}@keyframes float{from{translate:0 -5px;rotate:-5deg}to{translate:0 6px;rotate:5deg}}
 .g{min-height:270px;background:#161229}.g>*{position:relative;z-index:1}.g .bg{position:absolute;z-index:0;left:0;top:0;width:100%;height:66%;object-fit:cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .g.wide{min-height:210px;padding-inline-end:14px;align-items:flex-start}.g.wide .bg{width:78%;height:100%;object-position:50% 25%;-webkit-mask-image:linear-gradient(to right,#000 48%,transparent 96%);mask-image:linear-gradient(to right,#000 48%,transparent 96%)}
-.g.wide h3,.g.wide p,.g.wide .act{width:52%}.g h3{margin-top:auto;text-shadow:0 2px 8px #000}.g p{font-family:Najwa,Tahoma;font-size:15px;line-height:1.5;text-shadow:0 2px 6px #000}
+.g.wide h3,.g.wide p,.g.wide .act{width:52%}.g h3{margin-top:auto;text-shadow:0 2px 8px #000}.g p{font-family:Tajawal,Tahoma,sans-serif;font-weight:300;font-size:14px;line-height:1.6;text-shadow:0 2px 6px #000}
 .a{background:#1d1640}.b{background:#0e1f2c}.c{background:#2e1a22}.d{background:#1d0b10;border-color:#a3202c88}.d .play{background:#8f1d28}.b .play{background:#1f6f80}.c .play{background:#a85537}
 .i{border-radius:50%;width:40px;height:40px;flex:none;font:italic bold 19px serif}
-.soon{justify-content:center;align-items:center;text-align:center;min-height:170px;opacity:.75;border-style:dashed}.soon b{font-size:42px}
+.soon{justify-content:center;align-items:center;text-align:center;min-height:170px;opacity:.75;border-style:dashed}.soon b{font-size:42px}.g.soon h3{margin-top:6px}
 .meter{position:relative;height:14px;background:#ffffff17;border-radius:9px;margin:16px 4px 30px;direction:rtl}.meter>b{position:absolute;inset-block:0;right:0;border-radius:9px;background:linear-gradient(270deg,#cd7f32,#d9dde3,#ffd34d)}.meter span{position:absolute;top:18px;transform:translateX(50%);font-size:11px}
 .badge{height:26px;vertical-align:middle}.av{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);padding:0;overflow:hidden;background:#fff}.av img{width:100%;height:100%;object-fit:cover}
 .pick{display:flex;justify-content:center;gap:24px}.pick button{background:none;border:0;text-align:center}.pick img{width:90px;height:90px;border-radius:50%;display:block}
 .center{text-align:center}.center img{width:190px}.days{display:flex;justify-content:center;gap:12px}.days i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-style:normal;font-size:24px}.days i.on{background:#a0481f}
+.g.coming .bg{filter:blur(1.5px);transform:scale(1.04)}.coming .play{opacity:.75;cursor:default}
+.g>.tag{position:absolute;z-index:2;top:10px;right:10px;padding:5px 13px;border-radius:99px;background:#0007;border:1px solid #ffffff40;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12px;font-weight:bold}
+.more .play{border:0}.g.more .bg{height:50%}.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:10px 14px;border-radius:13px;border:1px solid var(--line);background:#ffffff0d;color:var(--txt);text-decoration:none}
 @media(prefers-reduced-motion:reduce){.deco{animation:none}}
 </style></head><body><main>
 <div class="bar"><button class="av" id="av" aria-label="اختر صورتك"><img id="avimg" alt=""></button><div class="lvl"><span id="lvl"></span><i><b id="prog"></b></i></div><button class="pill" id="fire"></button><button class="pill" id="star"></button></div>
@@ -100,9 +103,11 @@ if ('serviceWorker' in navigator) {
   {c:'wide a',cat:'hot group mystery',t:'مين برا السالفة؟',d:'واحد منكم ما يعرف الكلمة… تكشفونه؟',href:'game.html',img:'impostor',how:['اكتبوا الأسماء واختاروا التصنيفات.','مرروا الجوال، كل واحد يشوف كلمته بالسر، وواحد ما يعرفها.','اسألوا بعض وناقشوا بدون ما تفضحون الكلمة.','صوتوا على اللي برا السالفة، وهو يحاول يخمّن الكلمة.']},
   {c:'b',cat:'mystery',t:'الشاهد الأخير',d:'قضية غامضة… من الفاعل؟',href:'witness.html',img:'witness',how:['4 لاعبين، كل واحد يقلب بطاقته ويقرا شخصيته بالسر.','ناقشوا الأدلة والقصص.','المحقق يتهم المشتبه فيه، وبعدها تنكشف النهاية والنقاط.']},
   {c:'c',cat:'hot group',t:'من أنا؟',d:'اسألوا واكتشفوا هويتكم!',href:'who-am-i.html',img:'whoami',how:['أضيفوا الأسماء واختاروا التصنيف.','كل لاعب له صورة سرية، يشوفها الباقين وهو ما يشوفها.','اسألوا بالتناوب أسئلة جوابها نعم أو لا لين تعرف من أنت.','في النهاية سجلوا أصحاب المراكز.']},
-  {c:'wide d',cat:'hot group mystery',t:'مافيا',d:'خداع وتحالفات… تكشفون المافيا؟',href:'mafia.html',img:'mafia',how:['من 5 لاعبين فأكثر، والجوال هو الهوست.','كل لاعب يقلب كرته بالسر.','بالليل المافيا تختار ضحية، والطبيب يحمي، والمحقق يفحص.','بالنهار تناقشوا وصوتوا على المشتبه فيه.','المواطنين يفوزون إذا طلعوا كل المافيا، والمافيا تفوز إذا ساوت الباقين.']}];
- $('games').innerHTML=GAMES.map((g,i)=>`<article class="g ${g.c}" data-cat="${g.cat}"><img class="bg" src="assets/${g.img}.jpg" alt=""><h3>${g.t}</h3><p>${g.d}</p><div class="act"><a class="play" href="./${g.href}">العب الآن ←</a><button class="i" data-i="${i}" aria-label="شرح ${g.t}">i</button></div></article>`).join('')
-  +'<article class="g soon" data-cat="group"><b>🤫</b><h3>بدون كلام</h3><p>قريباً</p></article><article class="g soon" data-cat="mystery"><b>🎮</b><h3>قريباً</h3></article>';
+  {c:'wide d',cat:'hot group mystery',t:'مافيا',d:'خداع وتحالفات… تكشفون المافيا؟',href:'mafia.html',img:'mafia',how:['من 5 لاعبين فأكثر، والجوال هو الهوست.','كل لاعب يقلب كرته بالسر.','بالليل المافيا تختار ضحية، والطبيب يحمي، والمحقق يفحص.','بالنهار تناقشوا وصوتوا على المشتبه فيه.','المواطنين يفوزون إذا طلعوا كل المافيا، والمافيا تفوز إذا ساوت الباقين.']},
+  {c:'b coming',cat:'group',soon:true,t:'ولا كلمة',d:'مثّل بلا ما تتكلم… يفهموك؟',img:'wala-kelma',how:['لاعب يمثّل الكلمة بالحركات فقط.','ممنوع الكلام والأصوات.','الباقين يخمّنون قبل ما يخلص الوقت.']}];
+ $('games').innerHTML=GAMES.map((g,i)=>`<article class="g ${g.c}" data-cat="${g.cat}"><img class="bg" src="assets/${g.img}.jpg" alt="">${g.soon?'<span class="tag">قريباً</span>':''}<h3>${g.t}</h3><p>${g.d}</p><div class="act">${g.soon?'<span class="play">قريباً</span>':`<a class="play" href="./${g.href}">العب الآن ←</a>`}<button class="i" data-i="${i}" aria-label="شرح ${g.t}">i</button></div></article>`).join('')
+  +'<article class="g a more" data-cat="hot group mystery"><img class="bg" src="assets/more-games.jpg" alt=""><h3>المزيد قريباً</h3><p>ألعاب جديدة… ترقّبوا!</p><div class="act"><button class="play" id="portal">بوابة الألعاب ←</button></div></article>';
+ $('portal').onclick=()=>{$('dialogTitle').textContent='🎮 بوابة الألعاب';$('dialogContent').innerHTML='<img src="assets/more-games.jpg" alt="" style="width:100%;border-radius:12px">'+GAMES.map(g=>g.soon?`<span class="row">${g.t} <small>قريباً</small></span>`:`<a class="row" href="./${g.href}">${g.t} <small>العب ←</small></a>`).join('')+'<p class="center">المزيد من الألعاب قريباً ✨</p>';$('dialogContent').querySelector('a[href="./witness.html"]').onclick=e=>{e.preventDefault();closeDialog('infoOverlay');open('warnOverlay')};open('infoOverlay')};
  document.querySelectorAll('.i').forEach(b=>b.onclick=()=>{const g=GAMES[b.dataset.i];$('dialogTitle').textContent=g.t;$('dialogContent').innerHTML='<h3>كيف تلعبون؟</h3><ul>'+g.how.map(x=>`<li>${x}</li>`).join('')+'</ul>';open('infoOverlay')});
  document.querySelector('a[href="./witness.html"].play').onclick=e=>{e.preventDefault();open('warnOverlay')};
  const B=[[100,'gold','الذهبية'],[50,'silver','الفضية'],[25,'bronze','البرونزية']];
@@ -120,7 +125,7 @@ if ('serviceWorker' in navigator) {
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const p=Lamma.profile();p.avatar=b.dataset.g;Lamma.save(p);closeDialog('avOverlay');draw()});
  const cards=[...document.querySelectorAll('.g')],tabs=[...document.querySelectorAll('[data-f]')];
  tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));cards.forEach(c=>c.hidden=!!t.dataset.f&&!c.dataset.cat.includes(t.dataset.f))});
- $('rand').onclick=()=>{const l=document.querySelectorAll('.play[href]');const g=GAMES[Math.floor(Math.random()*GAMES.length)];location.href='./'+g.href};
+ $('rand').onclick=()=>{const l=document.querySelectorAll('.play[href]');const live=GAMES.filter(x=>!x.soon),g=live[Math.floor(Math.random()*live.length)];location.href='./'+g.href};
  let score=0;
  $('rate').innerHTML=[1,2,3,4,5].map(i=>`<button aria-label="${i} من 5">⭐</button>`).join('');
  const rs=[...$('rate').children];rs.forEach((b,i)=>b.onclick=()=>{score=i+1;rs.forEach((x,j)=>x.classList.toggle('on',j<=i))});
