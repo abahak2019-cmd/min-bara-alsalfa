@@ -117,7 +117,27 @@ function setup(){
  pick('l',v=>level=v);pick('c',v=>cycles=+v);
  on('startBtn',()=>{if(names.length<2)return $('hint').textContent='تحتاجون لاعبين على الأقل';
   if(!navigator.mediaDevices||!window.MediaRecorder)return $('hint').textContent='هذا المتصفح ما يدعم التسجيل. افتح الموقع في Chrome أو Safari.';
-  audio();G={players:names.map(n=>({name:n,score:0})),round:0,total:names.length*cycles,archive:[]};newRound()});
+  audio();askMic()});
+}
+function startMatch(){G={players:names.map(n=>({name:n,score:0})),round:0,total:names.length*cycles,archive:[]};newRound()}
+// نطلب إذن الميكروفون قبل المباراة، وإذا ما انفتح نشرح السبب
+async function askMic(){
+ view(`<h2>🎙️ اسمح بالميكروفون</h2><p>إذا طلعت لك رسالة، اضغط «سماح / Allow».</p><p id="wait"></p>`);
+ const slow=setTimeout(()=>{const w=$('wait');if(w)w.innerHTML='ما طلعت رسالة؟ شوف أعلى الشاشة أو أيقونة القفل 🔒 جنب الرابط.'},5000);
+ const screen=app.firstChild;
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());clearTimeout(slow);if(app.firstChild===screen)startMatch()}
+ catch(e){clearTimeout(slow);if(app.firstChild===screen)micHelp(e.name)}
+}
+function micHelp(err){
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),inApp=/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Telegram|Line\/|; wv\)/.test(ua),app_=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let why='الإذن مرفوض أو مقفول، عشان كذا ما تطلع الرسالة.',steps;
+ if(inApp){why='أنت فاتح الموقع من داخل تطبيق ثاني، وأغلبها ما تسمح بالميكروفون.';steps=['انسخ رابط الموقع.',ios?'افتحه في Safari.':'افتحه في Chrome.']}
+ else if(err==='NotFoundError')steps=['ما لقيت ميكروفون في الجهاز.'];
+ else if(err==='NotReadableError'){why='الميكروفون مشغول.';steps=['سكّر المكالمات وأي تطبيق يسجل.','جرّب مرة ثانية.']}
+ else if(ios)steps=['افتح الإعدادات ← التطبيقات ← Safari ← الميكروفون ← سماح (أو «اسأل»).','في Safari اضغط على زر الصفحة جنب الرابط ← إعدادات الموقع ← الميكروفون ← سماح.','ارجع وحدّث الصفحة.'];
+ else steps=app_?['اضغط مطوّل على أيقونة التطبيق ← معلومات التطبيق ← الأذونات ← الميكروفون ← سماح.','إذا ما لقيته: افتح Chrome ← الإعدادات ← إعدادات المواقع ← الميكروفون، واسمح لموقع اللعبة.','سكّر التطبيق وافتحه من جديد.']:['اضغط على الأيقونة اللي على يسار الرابط (🔒 أو ⚙) ← الأذونات ← الميكروفون ← سماح.','وتأكد إن Chrome نفسه مسموح له: إعدادات الجوال ← التطبيقات ← Chrome ← الأذونات ← الميكروفون.','حدّث الصفحة.'];
+ view(`<h2>الميكروفون ما انفتح 🔇</h2><p>${why}</p><ul>${steps.map(s=>`<li>${s}</li>`).join('')}</ul><button class="btn gold" id="retry">جرّب مرة ثانية</button><button class="btn alt" id="back">رجوع</button><p dir="ltr">${esc(err)}</p>`);
+ on('retry',askMic);on('back',setup);
 }
 function phrase(){const all=LEVELS[level]||LEVELS['سهل 🙂'];let free=all.filter(p=>!used.includes(p));if(!free.length){used=used.filter(p=>!all.includes(p));free=all}const p=free[Math.floor(Math.random()*free.length)];used.push(p);return p}
 function newRound(){
